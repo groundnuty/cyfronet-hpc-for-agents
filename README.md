@@ -25,7 +25,8 @@ not tested. Corrections are welcome.
 With the GitHub CLI instead:
 `gh skill install groundnuty/cyfronet-hpc-for-agents run-jobs-on-cyfronet-hpc --scope user --agent claude-code`.
 By hand: copy [`skills/run-jobs-on-cyfronet-hpc`](skills/run-jobs-on-cyfronet-hpc) into the
-skills folder of your tool. Update later with `npx skills update -g`.
+skills folder of your tool. Update later with `npx skills update -g`. If the installer offers
+another skill, `find-skills`, you can say no: this one does not need it.
 
 **2. Check your access.** You need a PLGrid account with an active grant. `ssh ares true` has to
 work without asking for a password; [`docs/setup.md`](docs/setup.md) shows the SSH settings.
