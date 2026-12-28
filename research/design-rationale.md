@@ -2,10 +2,10 @@
 
 What the skill does, why, and on what evidence.
 
-**Kinds of evidence:** *checked* = seen by us on Athena, Ares or Helios;
+**Kinds of evidence:** *checked* = observed on Athena, Ares or Helios;
 *measured* = a published experiment; *official* = a vendor's or centre's own
-documentation; *practice* = what existing skills do; *judgement* = our own
-reasoning, with no direct source.
+documentation; *practice* = what existing skills do; *judgement* = reasoning
+with no direct source.
 
 An agent that does its own HPC work needs three things: freedom to run its jobs, a way
 to wait for hours, and the facts it cannot find by itself.
@@ -17,7 +17,7 @@ to wait for hours, and the facts it cannot find by itself.
 - **Evidence:** *measured:* a similar skill installed alongside takes one in
   five runs from the right one ([2610.11647](https://arxiv.org/abs/2610.11647));
   *judgement:* no source covers one site with several clusters.
-- **Rejected:** separate skills per topic; one variant per agent tool or model.
+- **Instead of:** separate skills per topic; one variant per agent tool or model.
 
 ### D2. The reader is one agent that has a task needing HPC
 
@@ -41,7 +41,7 @@ not move to another after a refusal.
     wants approval for every job,
     [Alberta](https://github.com/ualberta-rcg/drac-agent-skills/blob/c96e5b385220ce5f0ff3c0acb74b75d7e5fe8c68/etc/claude-code/CLAUDE.md#L14-L25)
     only for large ones.
-  - *measured, against us:* agents stop correctly in only 49 to 94% of the HPC
+  - *measured, against this:* agents stop correctly in only 49 to 94% of the HPC
     failures that need a person
     ([2612.38027](https://arxiv.org/abs/2612.38027)), and act outside their
     authority less often when they ask first
@@ -115,7 +115,7 @@ time, no tool-specific variables, and plain `ssh <alias> '<command>'` calls.
   `ssh` needs permission, and that permission is matched on simple commands.
 - **Evidence:** *official*, collected in
   [harness and model differences](reports/harness-and-model-differences.md).
-  Read from documentation and source code, not yet tried.
+  Documentation and source code only, not tried.
 
 ### D10. Add a one-line reminder to each tool's always-loaded instructions
 
@@ -156,7 +156,7 @@ survive the drop but hide `ssh` from the permission rules of three tools (D9).
 Define every placeholder, give one default and one full example, and leave out
 emphasis, long recipes and reminders to double-check.
 
-- **Evidence:** *measured:* in the closest study to ours, all five fixes that
+- **Evidence:** *measured:* in the closest published study, all five fixes that
   helped removed ambiguity
   ([2611.31480](https://arxiv.org/abs/2611.31480)); templates that override the
   task cost up to 17 points ([2603.15401](https://arxiv.org/abs/2603.15401)).
@@ -174,7 +174,7 @@ records and a log of commands, not from what the agent says.
   inside the skill, 5 elsewhere in the repository, 3 in a separate one, and 19
   publish none ([survey](reports/skills-in-the-wild.md)). A separate
   repository would suit heavy tests with private data; these contain none.
-- **Rejected:** a simulated cluster. It has no real queues, billing or site commands.
+- **Instead of:** a simulated cluster, which has no real queues, billing or site commands.
 - **Results:** [`evals/first-results.md`](../evals/first-results.md).
 
 ### D14. Every fact about the site is checked on a cluster
@@ -187,11 +187,11 @@ records and a log of commands, not from what the agent says.
 
 ## Where the sources disagree
 
-| Question | One side | Other side | What we do |
+| Question | One side | Other side | This skill |
 |---|---|---|---|
 | Approval for each job | NERSC, Isambard | NSCC agent; Alberta for small jobs | D3 |
 | Where tests live | Inside the skill: agentskills.io, NVIDIA | Beside it: Claude Code plugins. Separate: superpowers | D13 |
-| Waiting for a job | `sbatch --wait`: Alberta, UC Davis | It polls, and by our reading of the source can miss a failure | Own script, D11 |
+| Waiting for a job | `sbatch --wait`: Alberta, UC Davis | It polls, and can miss a failure (source code reading) | Own script, D11 |
 | Bundled documentation | Anthropic: include it | OpenAI: avoid copied manuals | Link, D6 |
 | Detail | Helps some small models | Hurts strong ones | D12 |
 

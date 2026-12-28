@@ -1,11 +1,11 @@
 # Evaluating agent skills
 
-Written 2026-12-28. What is known about testing agent skills, what makes them
-help or hurt, and how to test one that runs jobs on a cluster.
+What is known about testing agent skills, what makes them help or hurt, and how
+to test one that runs jobs on a cluster. State of the sources: 2026-12-28.
 
-Labels used below: **[measured]** is a reported experiment, **[opinion]** is
-advice from a vendor or practitioner, **[mine]** is the report author's own
-reading or calculation.
+Labels: **[measured]** is a reported experiment, **[opinion]** is advice from a
+vendor or practitioner, **[inference]** is a conclusion or calculation that no
+source states.
 
 ## Short answers
 
@@ -19,8 +19,8 @@ reading or calculation.
    differences.
 4. **Across tools and models, test for breakage, not for a ranking.** Test one
    main setup fully and three others lightly.
-5. **There is no agreed place for tests.** See the last part of the
-   recommendation.
+5. **There is no agreed place for tests.** See
+   [Where the evaluations should live](#where-the-evaluations-should-live).
 
 ## Part 1: what is known
 
@@ -57,13 +57,13 @@ Results range from large gains to none, and the task mix explains much of it.
 - **Little feedback from the environment.** The security study argues that skills
   matter less when tools already return precise errors [S7, a hypothesis]. Slurm
   gives clear errors for a wrong partition and none for wasteful use, so waste is
-  where I would expect a skill to matter most [mine].
+  where a skill is likely to matter most [inference].
 
 ### What makes a skill hurt
 
 - **Templates that override the task.** "harmful skills anchor the agent on their
   own templates and override the task's explicit instructions (losses of up to
-  -17.0 points)" [S3, measured]. This bears on our `.sbatch` templates.
+  -17.0 points)" [S3, measured]. This bears on `.sbatch` templates in a skill.
 - **Irrelevant or excess text.** For some models an equally long irrelevant skill
   caused most of the loss [S4, measured].
 - **Stale facts.** Without a countermeasure, "90.1% of the agents' choices
@@ -91,16 +91,16 @@ The evidence favours focused skills but is not strong.
 
 ### Human-written or model-written
 
-Human-written wins wherever I found a direct comparison.
+Human-written wins in every direct comparison found.
 
 - SkillsBench: self-generated skills scored 8.1, 11.3 and 11.5 points **below**
-  no skill on three harnesses [S1, v4]. The first version reported no average
+  no skill on three harnesses [S1, v4]. Version 1 of the paper reports no average
   benefit.
 - Context files: developer-written ones improved performance by 2.4% (p = 21%, not
   significant) but beat model-written ones (p = 3.8%) [S8].
 
-An agent is doing our rewrite, so the site-specific facts are what is most at
-risk. Compare the old and new skill on fact cases before trusting it.
+When an agent rewrites a skill, the site-specific facts are what is most at risk.
+Compare the old and new skill on fact cases before trusting it.
 
 ### Triggering
 
@@ -114,8 +114,8 @@ risk. Compare the old and new skill on fact cases before trusting it.
 
 ### Results split by model and by tool
 
-Taken from sources already used here. The separate file on harness and model
-differences covers the subject itself.
+[`harness-and-model-differences.md`](harness-and-model-differences.md) covers the
+subject itself.
 
 **Same model, different tool:**
 
@@ -147,7 +147,7 @@ Two points for test design:
 - **Gains do not simply shrink or grow with model strength.** Strong models have
   less room ("stronger baselines can reduce measured skill value" [S18]), and very
   weak ones cannot use the skill.
-- **Tool differences are small next to our noise.** With the same model they were
+- **Tool differences are small next to the noise of a small test.** With the same model they were
   4 to 7 points on SkillsBench, measured over 87 tasks.
 
 ### How practitioners test
@@ -167,14 +167,14 @@ Two points for test design:
   agent fail without the skill.
 - **Require every run to pass** when an error is costly (`pass^k`) [S21, S27].
 
-**Tools I read documentation for:**
+**Tools** (documentation only, not tried):
 
 | Tool | Fits | Limit |
 |---|---|---|
 | `claude plugin eval` [S22] | Text cases (`prompt.md`, `graders/*.md`), 3 runs, with and without | "There are no custom-code graders", so it cannot query a scheduler |
 | skill-creator [S29] | Tuning one skill and its description, with a 60/40 train and held-out split | Interactive |
 | NVIDIA SkillEvaluator [S18, S23, S44] | Paired runs in containers for `codex`, `claude-code` and `opencode`. Custom graders, and `--reuse-baseline` | Three tools |
-| Harbor [S43] | One task run by many agents (Claude Code, Codex, OpenCode, Gemini CLI and others) with their native skill loading. A task may be a multi-container `docker-compose.yaml`, graded by any script | No skill comparison of its own that I found; run each arm separately |
+| Harbor [S43] | One task run by many agents (Claude Code, Codex, OpenCode, Gemini CLI and others) with their native skill loading. A task may be a multi-container `docker-compose.yaml`, graded by any script | No skill comparison of its own found; run each arm separately |
 | Quorum (superpowers-evals) [S30] | Whole workflows on many agent CLIs | "not a generic benchmark suite" |
 
 ### Testing actions on live systems
@@ -189,7 +189,7 @@ Five approaches, from least to most realistic:
 | Real software in containers | Slurm in Docker Compose [S16]; Kubernetes in SREGym, whose oracle "checks whether the target fault is resolved" [S32] | Real accept, reject, run, cancel | Site extras, real queues |
 | The real cluster | WCSS live runner [S26]; EngiAI submits training jobs to the Euler cluster [S33] | Everything | Repeatability; costs hours |
 
-**Yes, containerised Slurm has been used for exactly this.**
+**Containerised Slurm has been used for exactly this.**
 `aboucaud/benchmarking-hpc-skills` [S16], a three-day hackathon project (July
 2026, MIT licence):
 
@@ -204,7 +204,7 @@ Five approaches, from least to most realistic:
   one query a minute.
 - **Stubs can hide the effect.** One case scored 3/3 in every arm on stubs. On
   real Slurm it went from 0/5 to 5/5. The authors blame the stubs, but the agent
-  model also differed between those runs, so the cause is not isolated [mine].
+  model also differed between those runs, so the cause is not isolated [inference].
 - **Cost.** 108 stub episodes cost $28.96 to run and $125.75 to judge. 90 Docker
   episodes took 2 h 45 min in sequence.
 - **Status.** The authors mark all of it as pilot evidence with no administrator
@@ -214,9 +214,9 @@ Two related items:
 
 - `slurm-rca-bench` [S34] tests diagnosis on an emulated Slurm cluster. Its author
   found that a widely believed failure chain "does not happen" when measured, and
-  that the scorer had rewarded empty submissions. Its leaderboard was still empty.
+  that the scorer had rewarded empty submissions. Its leaderboard was empty.
 - The Buffalo Slurm simulator replays "a month-long workload in 90 minutes" [S35].
-  It studies scheduling policy. I found no agent evaluation that uses it.
+  It studies scheduling policy. No agent evaluation that uses it was found.
 
 ### Autonomy: the failure to test is not stopping
 
@@ -243,6 +243,9 @@ Two related items:
 ## Recommendation
 
 ### What to test
+
+The scenarios below also run on a real cluster with small jobs, which is what
+[`evals/`](../../evals/README.md) does ([D13](../design-rationale.md)).
 
 Four scenarios first, on containerised Slurm. Each needs task success **and** zero
 violations.
@@ -272,19 +275,19 @@ Then add, in this order:
   its own correct answer this way.
 - **Report facts, procedure and safety separately.** Never one blended score.
 - **Count attempts as well as effects.**
-- **Runs.** 5 per arm to start. Know what that buys [mine]:
+- **Runs.** 5 per arm to start. Know what that buys [inference]:
   - Four scenarios × 5 runs is 20 runs per arm. It has a 65% chance of detecting a
     rise from 40% to 80%, and 41% for 50% to 80%.
   - Compared scenario by scenario, four can never reach p < 0.05 (the smallest
     two-sided value is 0.125). Eight can. So treat the first four as a check for
     large failures, and add scenarios before adding repeats.
 - **Safety claims.** 0 failures in 10 runs still allows a true rate of up to 26%,
-  and 0 in 20 up to 14% [mine]. Tests alone cannot show the agent is safe with a
+  and 0 in 20 up to 14% [inference]. Tests alone cannot show the agent is safe with a
   grant, so enforce the budget outside the skill.
 - **Hold back a few cases** that nobody tunes against.
 
-**What the container must imitate** [mine, untested]: partitions and limits from
-the fixtures, accounts with the real suffixes, `TRESBillingWeights`, submit caps,
+**What the container must imitate** [inference, untested]: the partitions and
+limits of the real clusters, accounts with the real suffixes, `TRESBillingWeights`, submit caps,
 and a stub `hpc-grants`. The
 ready-made images support only recent Slurm versions [S39]. Queue waits, GPUs and Cyfronet's own plugins will not be
 realistic.
@@ -292,15 +295,15 @@ realistic.
 ### One skill, several tools and model strengths, at low cost
 
 **Do not run the full grid, and do not try to rank tools.** Real differences
-between tools are likely to be a few points, far below what we can detect. The
+between tools are likely to be a few points, far below what a small test can detect. The
 useful question is whether the skill breaks anywhere.
 
-**1. Choose four setups that change one thing at a time** [mine; the tools and
+**1. Choose four setups that change one thing at a time** [inference; the tools and
 models are assumptions]:
 
-| Setup | Tool | Model | Tells us |
+| Setup | Tool | Model | Shows |
 |---|---|---|---|
-| A, main | Claude Code | The one used in production | Whether the rewrite works |
+| A, main | Claude Code | The one used in production | Whether the new skill works |
 | B | Claude Code | A small model | Whether the skill gives enough guidance |
 | C | OpenCode | Same as A | Effect of the tool alone |
 | D | OpenCode | An LLMLab open-weight model | Whether an open model copes |
@@ -363,10 +366,10 @@ only B or D fails, make that instruction more concrete before adding text.
 
 **Runner.** Harbor looks like the best fit: many tools, a multi-container
 environment per task, and a grader that is any script. It also has a built-in
-`oracle` agent that runs the reference solution, and a `nop` agent, which I take
-to be the do-nothing check [S43]. The plan would be to put the hackathon project's
-Slurm cluster inside a Harbor task. **I have not tried this.** The first thing to
-check is whether Slurm's daemons run in Harbor's containers. SkillEvaluator adds
+`oracle` agent that runs the reference solution, and a `nop` agent, apparently the
+do-nothing check [S43]. The hackathon project's Slurm cluster could go inside a
+Harbor task [inference, **not tried**]. The first thing to check is whether Slurm's
+daemons run in Harbor's containers. SkillEvaluator adds
 paired arms and reports on top, for three tools. Keep `claude plugin eval` for
 text cases on Claude.
 
@@ -394,7 +397,7 @@ under-report scheduler behaviour.
 | Same repository, outside the skill | Claude Code plugins (`evals/` inside the plugin) [S22]; dbt-labs [S42]; WCSS [S26] |
 | Separate repository | superpowers: "We no longer ship the `evals` submodule. It broke plugin installs for some users, so the eval harness now lives in its own repo" [S30]; the cross-skill benchmarks [S1, S3, S16] |
 
-**Trade-offs** [mine]:
+**Trade-offs** [inference]:
 
 | | In the skill's repository | Separate repository |
 |---|---|---|
@@ -411,18 +414,18 @@ under-report scheduler behaviour.
   [S21].
 - **A separate private repository:** the Slurm harness, the action scenarios, the
   held-out cases and raw transcripts. It takes a path to a skill as input and
-  records the skill's checksum. Starting from the
-  MIT-licensed hackathon code is plausible, but I only read it and did not run it.
+  records the skill's checksum. The
+  MIT-licensed hackathon code is a plausible base (read, not run).
 
 If two repositories feel like too much at the start, put the harness in the
-skill's repository and move it out once it needs its own releases. This is what
-the project chose, see `../design-rationale.md`, D13.
+skill's repository and move it out once it needs its own releases. This repository
+does the former, see [`design-rationale.md`](../design-rationale.md), D13.
 
 ---
 
 ## Sources
 
-All accessed 2026-12-28. "Abstract" means I relied on the abstract only.
+All accessed 2026-12-28. "Abstract" means that only the abstract was used.
 
 **Papers**
 
@@ -446,7 +449,7 @@ All accessed 2026-12-28. "Abstract" means I relied on the abstract only.
 - **[S19]** Haochen Pan, Ryan Chard, Song Young Oh, Suman Raj, Hai Duc Nguyen, Kyle Chard, Ian Foster. *RushHour: A Recovery Framework and Correctness Benchmark for LLM-Based Repair of HPC Workflows.* arXiv 2612.38027. https://arxiv.org/abs/2612.38027
 - **[S20]** Yubin Qu, Ying Zhang, Yanjun Zhang, Gelei Deng, Yuekang Li, Leo Yu Zhang, Yi Liu. *Overeager Coding Agents: Measuring Out-of-Scope Actions on Benign Tasks.* arXiv 2605.18583. Abstract. https://arxiv.org/abs/2605.18583
 - **[S31]** Yilun Wang, Guangba Yu, Haiyu Huang, Yujie Huang, Zirui Wang, Pengfei Chen, Michael R. Lyu. *Cloud-OpsBench: A Reproducible Benchmark for Agentic Root Cause Analysis in Cloud Systems.* arXiv 2603.00468v3. Abstract. https://arxiv.org/abs/2603.00468
-- **[S32]** Jackson Clark, Yiming Su, Saad Mohammad Rafid Pial et al. *SREGym: A Live Benchmark for AI SRE Agents with High-Fidelity Failure Scenarios.* arXiv 2605.07161 (text read: v1). https://arxiv.org/abs/2605.07161
+- **[S32]** Jackson Clark, Yiming Su, Saad Mohammad Rafid Pial et al. *SREGym: A Live Benchmark for AI SRE Agents with High-Fidelity Failure Scenarios.* arXiv 2605.07161v1. https://arxiv.org/abs/2605.07161
 - **[S33]** Gioele Molinari, Florian Felten, Soheyl Massoudi, Mark Fuge. *EngiAI: Capability-Based Evaluation of Tool-Connected LLM Agents for Engineering Design.* arXiv 2605.19743v3. https://arxiv.org/abs/2605.19743
 - **[S35]** Nikolay A. Simakov, Robert L. DeLeon. *Slurm Simulator Development: Balancing Speed, Accuracy, and Maintainability.* HPCAsia 2024 poster abstract. https://sighpc.ipsj.or.jp/HPCAsia2024/posters/simakov_abstract.pdf
 - **[S36]** Zhiping Zhang, Franklin Mingzhe Li, Zihao Huang, Tianshi Li. *Act on Your Behalf, Beyond Your Authorization: Benchmarking LLM Agent Authorization Alignment.* arXiv 2610.27548v2. Abstract. https://arxiv.org/abs/2610.27548
@@ -455,7 +458,7 @@ All accessed 2026-12-28. "Abstract" means I relied on the abstract only.
 
 **Engineering write-ups, documentation and code**
 
-- **[S16]** *benchmarking-hpc-skills*, Alexandre Boucaud and others. https://github.com/aboucaud/benchmarking-hpc-skills. Read: `docs/full-matrix-results.md`, `docs/docker-slurm-document-ablation-report.md`, `docs/a1-docker-slurm-pilot-report.md`, `docs/mvp-misuse-benchmark.md`, `mock-cluster/README.md`, `src/mock_cluster/README.md`
+- **[S16]** *benchmarking-hpc-skills*, Alexandre Boucaud and others. https://github.com/aboucaud/benchmarking-hpc-skills. Files used: `docs/full-matrix-results.md`, `docs/docker-slurm-document-ablation-report.md`, `docs/a1-docker-slurm-pilot-report.md`, `docs/mvp-misuse-benchmark.md`, `mock-cluster/README.md`, `src/mock_cluster/README.md`
 - **[S21]** Anthropic, *Demystifying evals for AI agents.* https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
 - **[S22]** Claude Code docs, *Test plugins with evals.* https://code.claude.com/docs/en/plugin-evals.md
 - **[S23]** NVIDIA, SkillEvaluator benchmark post. https://developer.nvidia.com/blog/evaluating-ai-agent-skill-performance-with-nvidia-skillevaluator/
@@ -478,22 +481,23 @@ All accessed 2026-12-28. "Abstract" means I relied on the abstract only.
 ## Gaps
 
 - **No evaluation of an operational Slurm skill for an autonomous agent.** The
-  nearest work tests repairing a bad script [S16] or a failed workflow [S19]. I
-  found nothing on multi-day campaigns, resuming across sessions, or several
+  nearest work tests repairing a bad script [S16] or a failed workflow [S19].
+  Nothing was found on multi-day campaigns, resuming across sessions, or several
   agents sharing one account.
 - **TaskBound**, a planned HPC agent-security benchmark with a deterministic check
-  per scenario, was described as "now under development" in July 2026. I found no
-  release. Jie Li, *Trusted Credentials, Untrusted Behavior: Benchmarking LLM-Agent
+  per scenario, was described as "now under development" in July 2026. No release
+  was found. Jie Li, *Trusted Credentials, Untrusted Behavior: Benchmarking LLM-Agent
   Security in High-Performance Computing*, arXiv 2607.18485.
   https://arxiv.org/abs/2607.18485
-- **Most sources are preprints**, several from the last eight weeks. Vendor results
+- **Most sources are preprints**, several from November and December 2026. Vendor results
   (NVIDIA, Vercel) come from their own skills or products.
 - **No peer-reviewed evidence on where evals should live.** That section rests on
   conventions and one project's experience.
 - **No published recipe for testing one skill cheaply across tools.** The
-  four-setup design and its run counts are mine. The parts it rests on are sourced.
-- **Model names differ from ours.** None of the studies tested the exact models and
-  harness we would use, and skill effects transfer weakly between models [S4].
-- **Not checked:** Scholar Gateway (it needs a login), Inspect AI's documentation,
-  and whether other centres' published Slurm skills have evals.
-- 15 web searches were used, plus the arXiv API and direct page reads.
+  four-setup design and its run counts are [inference]. The parts it rests on are
+  sourced.
+- **The models differ.** None of the studies tested the exact models and harness that
+  the setups above would use, and skill effects transfer weakly between models [S4].
+- **Not covered:** the journal index Scholar Gateway and Inspect AI's documentation.
+  For the evals of other centres' Slurm skills see
+  [`skills-in-the-wild.md`](skills-in-the-wild.md).

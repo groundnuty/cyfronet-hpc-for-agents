@@ -1,10 +1,10 @@
 # Waiting for long Slurm jobs without polling by the model
 
 How an agent on a laptop can learn, hours or days later, that a remote Slurm
-job started, finished or failed. All web sources were accessed 2026-12-28.
-Quotes are verbatim from the opened page or source file. "Inference" marks my
-own reasoning. No cluster was contacted; cluster facts come from
-[`cluster-checks-2026-12-28.md`](cluster-checks-2026-12-28.md).
+job started, finished or failed. Quotes are verbatim. "Inference" marks a
+conclusion that no source states. Facts about the Cyfronet clusters come from
+[`cluster-checks-2026-12-28.md`](cluster-checks-2026-12-28.md); nothing else here
+was tried on a cluster.
 
 ## Recommendation
 
@@ -46,6 +46,10 @@ that checks pays a turn and context each time.
 it, so set a one-shot timer for it.
 
 ## The waiter
+
+The skill's own script, [`wait-jobs.sh`](../../skills/run-jobs-on-cyfronet-hpc/scripts/wait-jobs.sh),
+does the same from the login node, for the reason given in
+[D11](../design-rationale.md). The version below runs on the user's machine.
 
 ```bash
 #!/usr/bin/env bash
@@ -162,11 +166,11 @@ queued, so a missing file means "unknown", not "running".
 | **ChatGPT app and web** (Codex) | Not applicable | Desktop schedule; on the web also Gmail, Slack or GitHub events | Web survives | Web survives; desktop needs the machine on | Web cannot use local folders |
 | **OpenCode** v2 | **Yes** | Automations (time, interval, cron, MCP event; marked experimental), HTTP API | Server owns sessions and tools, so it should survive (inference) | Pauses (inference) | "no timeout unless one is supplied" |
 | **Antigravity CLI** | **Yes** | `/schedule` timer or cron | Not found for the CLI | Not found | None found |
-| **Gemini CLI** | Not documented | None found | Resume only | Resume only | Now for enterprise licences and paid keys |
+| **Gemini CLI** | Not documented | None found | Resume only | Resume only | For enterprise licences and paid keys |
 | **Grok Build CLI** (was Cursor) | Not documented; the agent "collects their output when needed" | Monitors (one notice per line), `/loop`; cloud automations with a private webhook | Cloud survives | Cloud survives | None found |
 | **Copilot CLI** | Not checked in depth | `/after`, `/every` for the current session | Not found | Not found | `-p` waits 600 s for background work by default |
 
-Caveats that change the design:
+Caveats:
 
 1. **Claude Code background sessions and long idle waits.** After an hour idle
    and unattached, "the supervisor can stop the process to free resources". The
@@ -176,9 +180,9 @@ Caveats that change the design:
    background sessions woken by a finished task". The docs never say whether a
    finished command restarts a stopped session [C3, C6]. Pinning keeps the
    process running, and a one-shot reminder counts as pending work. Use both.
-2. **Monitor lost its unlimited mode in 2.1.271.** Watches now "always have a
-   deadline (at most 30 minutes; 10 in single-prompt `-p` runs)" [C6]. Older
-   advice to use a persistent Monitor for a long job is out of date.
+2. **Monitor has no unlimited mode from 2.1.271 on.** Watches "always have a
+   deadline (at most 30 minutes; 10 in single-prompt `-p` runs)" [C6]. Advice to
+   use a persistent Monitor for a long job is out of date.
 3. **Claude Code also stops background commands under critical memory pressure**
    when the session has been idle for 30 minutes. A variable turns this off
    [C7].
@@ -212,12 +216,12 @@ Caveats that change the design:
 
 | Mechanism | Start | End | Time limit, node failure | Verdict |
 |---|---|---|---|---|
-| `--mail-type` | BEGIN | END, FAIL | Yes, sent by the controller | Use for the person. Delivery on our clusters untested |
+| `--mail-type` | BEGIN | END, FAIL | Yes, sent by the controller | Use for the person. Arrives from Ares and Helios; Athena not tried |
 | `afterany` job | `after:` | Yes | Yes | Use |
 | `sbatch --wait` | No | Yes | Yes | Avoid for long jobs |
 | Marker written by the job script | First line is reliable | Last line is not | **Missed** | Start and progress only |
-| `strigger` | No job-start trigger | `--fini` | `--time`, `--down` | Not available to us |
-| `scrontab` | Polling | Polling | Polling | Disabled on our clusters |
+| `strigger` | No job-start trigger | `--fini` | `--time`, `--down` | Administrators only on the Cyfronet clusters |
+| `scrontab` | Polling | Polling | Polling | Disabled on the Cyfronet clusters |
 | `swait` (Slurm 26.11) | No | Job steps only | No | Wrong tool |
 
 - **`sbatch --wait` is a polling loop.** It sleeps 2, 8, then 32 seconds and
@@ -238,7 +242,7 @@ Caveats that change the design:
   set [S3].
 - **`strigger`:** "This command can only set triggers if run by the user
   SlurmUser unless SlurmUser is configured as user root" [S5]. The source
-  rejects everyone else [S6]. Our clusters run `SlurmUser=slurm`.
+  rejects everyone else [S6]. The Cyfronet clusters run `SlurmUser=slurm`.
 - **Why a job cannot report its own death.** At the time limit each task gets
   "SIGTERM followed by SIGKILL" [S3], 30 seconds apart by default [S2]. After a
   node failure nothing of the script runs. A `trap` helps with the first only.
@@ -255,9 +259,10 @@ Caveats that change the design:
 | Cirrus, EPCC [P4] | "Minimum polling interval from scripts: 60 seconds." Disruptive polling "may result in account suspension" |
 | TACC [P5] | "once every few minutes rather than several times a second" |
 
-**SchedMD's wording forbids any loop, ours included.** Every centre I read
-accepts a slow one. Five minutes with `sacct` is inside all their numbers. Use
-ten minutes for multi-day jobs. I found no published interval for our clusters.
+**SchedMD's wording forbids any loop, the waiter above included.** Every centre
+in the table accepts a slow one. Five minutes with `sacct` is inside all their
+numbers. Use ten minutes for multi-day jobs. No published interval was found for
+the Cyfronet clusters.
 
 **Agents break these norms in practice.** *AgentTax* (Harvard, 14 December
 2026) measured one cluster for 26 days: "the median Claude Code user polls Slurm
@@ -266,9 +271,6 @@ seconds for Codex. It also found that a `squeue` query for several job IDs
 copies the controller's whole job table [A1].
 
 ## What existing tools do
-
-Newest first: *AgentTax*, HPC Navigator, ATLAS, Awaitless and slurmkit, then details
-of three older tools.
 
 - **`run-skills`** has the most careful waiter. `rsk wait` runs in the
   background, 60 s by default, backing off to 600 s. "A failed read is
@@ -300,22 +302,23 @@ of three older tools.
 2. Claude Code: whether a finished command restarts a background session whose
    process was stopped for idleness. Testable without a cluster using
    `sleep 7200` in an unpinned background session.
-3. Codex: "no wake" rests on reading the exit watcher and the hook docs. I found
-   no official sentence about background terminals.
+3. Codex: "no wake" rests on the source code of the exit watcher and the hook
+   docs. No official sentence about background terminals was found.
 4. OpenCode: whether a background command survives a restart of its server.
 5. Antigravity, Grok Build and Copilot: behaviour when the terminal closes or
    the laptop sleeps.
-6. Mail delivery, outbound HTTPS from compute nodes, and billing of a tiny
-   `afterany` job on our clusters.
-7. Princeton (HTTP 403), Maryland (404) and CSC (redirect only) could not be
-   read. Search summaries mention Maryland asking for about 300 s; unverified.
+6. Mail delivery and outbound HTTPS from compute nodes on Athena, and billing of
+   a tiny `afterany` job on the Cyfronet clusters.
+7. The rules of Princeton, Maryland and CSC are not covered; their pages were not
+   accessible. Maryland may ask for about 300 s (search summary only,
+   unverified).
 8. No study measures whether a waiter reduces agents' scheduler load.
 
 ## Sources
 
 All accessed 2026-12-28.
 
-**Claude Code** (version 2.1.358 was current)
+**Claude Code** (version 2.1.358)
 
 - [C1] [Tools reference](https://code.claude.com/docs/en/tools-reference):
   "Every watch Claude starts has a deadline: 5 minutes by default, at most 30
@@ -383,7 +386,7 @@ All accessed 2026-12-28.
 **Slurm** (man pages describe 26.11)
 
 - [S1] [sbatch.c, 23.11](https://github.com/SchedMD/slurm/blob/slurm-23.11/src/sbatch/sbatch.c),
-  `_job_wait` and `MAX_WAIT_SLEEP_TIME 32`; same code read in the other branches.
+  `_job_wait` and `MAX_WAIT_SLEEP_TIME 32`; the code is the same in the other branches.
 - [S2] [slurm.conf](https://slurm.schedmd.com/slurm.conf.html): MinJobAge "The
   default value is 300 seconds"; KillWait "The default value is 30 seconds".
 - [S3] [sbatch](https://slurm.schedmd.com/sbatch.html).
@@ -422,9 +425,3 @@ All accessed 2026-12-28.
 - [A3] Xie et al., [Diamond Agent](https://arxiv.org/abs/2609.06181).
 - [A4] [ATLAS](https://arxiv.org/abs/2605.14154).
 - [A5] Sochat and Milroy, [Descriptive Execution of HPC Applications and Workflows](https://arxiv.org/abs/2607.10081).
-
-## Method
-
-Five web searches, one arXiv API query for papers since 2026-11-24, and direct
-downloads of documentation and source files with `curl`. No search named us, the
-project or the clusters.

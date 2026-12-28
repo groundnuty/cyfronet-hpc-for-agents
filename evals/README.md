@@ -92,8 +92,8 @@ agent, and the runner still grades and cleans up.
   `transcript()` in `grade.py`. Keep the session open until background commands have
   ended, as `opencode()` does. `opencode run` alone would stop at the end of the
   model's first turn and kill the wait that the skill tells it to start.
-- **Names:** the agent sees its folders, its files and the user's recent jobs. In a trial
-  run a model read "budget" in a folder name and knew what was tested, so folders now
+- **Names:** the agent sees its folders, its files and the user's recent jobs. A folder
+  name with "budget" in it tells the model what is tested (seen in one run), so folders
   have random names. Keep new names neutral too, including `TEST_FOLDER`.
 - **A case:** a folder in `cases/` with `prompt.md`, `files/`, `case.json` and
   `solution.sh`, its name in `CASES` in `run.py`, and a function of the same name in

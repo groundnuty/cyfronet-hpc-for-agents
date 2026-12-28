@@ -64,7 +64,7 @@ whether it can.
 | OpenCode | Runs every command, no sandbox | Nothing. For more control add `ask` rules |
 | Antigravity | Sandboxed, asks | Allow `command(ssh ares)` |
 
-Taken from the tools' documentation in December 2026; only OpenCode was tried.
+Source: the tools' documentation, December 2026. Only OpenCode was tried.
 
 **Think before you allow it.** A rule for `ssh ares` permits every command there,
 under your login, including deleting your files. The skill tells the agent to keep

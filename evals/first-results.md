@@ -1,4 +1,4 @@
-# First results
+# Results
 
 DeepSeek V4.1 Flash (`DeepSeek-V4.1-Flash-1017`) in OpenCode, on Ares, December 2026.
 

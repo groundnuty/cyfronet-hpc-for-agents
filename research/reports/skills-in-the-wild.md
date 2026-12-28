@@ -1,20 +1,20 @@
 # Skills in the wild, late 2026
 
-How public skill repositories structure their skills, measured from the files. Written to inform a small skill that teaches one autonomous agent to run its own Slurm work.
+How public skill repositories structure their skills, measured from the files, and what suits a small skill for one autonomous agent that runs its own Slurm work.
 
 **In short.** The stronger repositories are short where the model is already competent, read changing facts through a script or command, test the skill against a baseline, and say which actions the agent may take alone. HPC skills are good at site traps and weak at the two things an unattended agent needs most: a clear rule on submitting and cancelling, and a way to wait for a job that reports how it ended. The three sources worth copying from are CSCS, the NSCC agent and ALCF's job cards.
 
-**Method.** I shallow-cloned the repositories on 2026-12-28 and counted words, scripts and evals mechanically. I read the main job-related skill file of each HPC repository, except that CLIP's, LBL's and SeaWulf's were read in part. No cloned code was run. GitHub links are pinned to the commit I read. Every link was accessed 2026-12-28; the date is also in each link's title at the end of this file. Stars and last-commit dates come from the GitHub API on the same day. Eighteen repositories have full records; sixteen more were opened for specific questions. MCP-server bundles are left out, except RIKEN's, whose skill text is read without its server.
+**Basis.** The repositories as of 2026-12-28; GitHub links are pinned to the commit used, and every link was accessed that day. Words, scripts and evals are counted mechanically; stars and last-commit dates come from the GitHub API. For each HPC repository the main job-related skill file is covered, for CLIP, LBL and SeaWulf only in part. No code was run. **[inference]** marks a conclusion that no source states. Eighteen repositories have full records; sixteen more are covered for specific questions. MCP-server bundles are left out, except RIKEN's, whose skill text is judged without its server.
 
-## Patterns that should shape our design
+## Patterns worth following
 
 ### 1. Say only what differs from what the model already knows
 
 CSCS opens its orientation skill with the rule: "Your knowledge of Linux, Slurm, MPI and containers applies. This file lists only where Alps differs from what you would expect" ([cscs-alps][cscs-alps], 854 words). The Agent Skills guide gives the same test: "Would the agent get this wrong without this instruction?" If not, cut it ([best practices][as-best]).
 
-There is a measurement behind this. UC Davis ran its skill against a baseline, and the job-debugging eval scored 9/9 both ways, because `sacct` and the job epilogue already print the cause ([BENCHMARKS.md][ucd-nondisc]). In its second round only one of three added rules changed behaviour: the one bounding `find` on shared storage ([same file][ucd-oneof]). Each cell was one run, so treat this as a strong hint.
+One measurement supports this. UC Davis ran its skill against a baseline, and the job-debugging eval scored 9/9 both ways, because `sacct` and the job epilogue already print the cause ([BENCHMARKS.md][ucd-nondisc]). In its second round only one of three added rules changed behaviour: the one bounding `find` on shared storage ([same file][ucd-oneof]). Each cell was one run, so treat this as a strong hint.
 
-Generic `sbatch`, array and dependency tutorials are the bulk of the [Isambard][isa-slurm] and [Cirrus][cir-slurm] Slurm skills. We can leave that out.
+Generic `sbatch`, array and dependency tutorials are the bulk of the [Isambard][isa-slurm] and [Cirrus][cir-slurm] Slurm skills. A short skill can leave that out.
 
 ### 2. Read limits live, through one read-only script
 
@@ -30,7 +30,7 @@ Four designs avoid this:
 - **A stated precedence.** LBL: if the cluster disagrees with the docs, "trust the live output" and tell the user ([line 105][lbl-live]). Vendor CLI skills say the same of `--help`: [Runpod][rp-help], [gcloud][gcloud].
 - **Unknown means unknown.** Purdue generates its files from a data model and leaves unconfirmed values null, so the template tells the agent to check live ([GENERATED.md][pur-gen]).
 
-Some facts have no command: purge periods, billing rules, what a partition is for. CSCS keeps those hand-written on purpose ([probes README][cscs-probe-readme]). For us they are candidates for a docs link.
+Some facts have no command: purge periods, billing rules, what a partition is for. CSCS keeps those hand-written on purpose ([probes README][cscs-probe-readme]). They are candidates for a docs link.
 
 ### 3. Give the agent one blocking wait command, run in the background
 
@@ -41,13 +41,13 @@ Most HPC skills say how *not* to poll and stop there: at least 60 seconds ([Isam
 - **University of Alberta and UC Davis**: prefer `sbatch --wait` or a dependency ([Alberta policy][drac-policy], [UC Davis][ucd-wait]).
 - **hpc-experiments**: a supervisor process watches the sweep and calls the model only when something needs judgment ([README][hx-who]).
 
-The exit status must separate "finished" from "could not see". ALCF's sample loop, `while qstat $JOBID ...; do sleep 300; done` ([etiquette][alcf-etq]), and SeaWulf's `while squeue ... | grep -q .` ([rule 7][sw-rules]) both end when the query itself fails, so an outage looks like a finished job. That is my reading of the code; I did not run it. NAIVlab reserves an exit code for "no answer (state unknown)" ([remote-run][naiv]).
+The exit status must separate "finished" from "could not see". ALCF's sample loop, `while qstat $JOBID ...; do sleep 300; done` ([etiquette][alcf-etq]), and SeaWulf's `while squeue ... | grep -q .` ([rule 7][sw-rules]) both end when the query itself fails, so an outage looks like a finished job (source code reading, not run). NAIVlab reserves an exit code for "no answer (state unknown)" ([remote-run][naiv]).
 
-No repository tests waiting over a queue of one to three days. `sbatch --wait` would hold a process open that long, so for us it suits short jobs only (my inference).
+No repository tests waiting over a queue of one to three days. `sbatch --wait` would hold a process open that long, so it suits short jobs only [inference].
 
 ### 4. State autonomy by class of action
 
-The centres disagree, so our skill has to state its own rule. No HPC skill here wants approval for read-only queries, except Isambard's, where the user runs everything. The differences are in submitting and cancelling (second table below). Three forms are worth borrowing:
+The centres disagree, so a skill has to state its own rule. No HPC skill here wants approval for read-only queries, except Isambard's, where the user runs everything. The differences are in submitting and cancelling (second table below). Three forms are worth borrowing:
 
 - **Tiers with a machine check.** k8s-skills sorts every command into run freely, ask first, or never run, and CI checks each against an allow-list ([README][k8s-tiers]).
 - **Approval by size.** Alberta asks before "Submitting large jobs -- many GPUs or nodes, long walltime, or big arrays"; smaller jobs just run ([policy][drac-policy]).
@@ -63,7 +63,7 @@ The mirror rule is that a finished job is not a successful one: check the exit s
 
 ### 6. Keep the entry file short and route by task
 
-The specification recommends under 500 lines and 5,000 tokens for `SKILL.md` ([spec][as-spec]). Single-purpose skills here mostly run from 1,250 to 1,600 words. The files closest to our aim are shorter: 425 words (NERSC), 386 (plgrid-run), 493 to 524 (the ALCF job cards), 854 (cscs-alps).
+The specification recommends under 500 lines and 5,000 tokens for `SKILL.md` ([spec][as-spec]). Single-purpose skills here mostly run from 1,250 to 1,600 words. The files closest to a small job skill are shorter: 425 words (NERSC), 386 (plgrid-run), 493 to 524 (the ALCF job cards), 854 (cscs-alps).
 
 WCSS routes well: a "You want / Use, in this order" table, with "Read only what the row names" ([SKILL.md][wcss-route]). Isambard's authoring rule keeps parts from drifting: each fact lives in one skill, and others link to it without repeating numbers ([skills-agent.md][isa-onefact]).
 
@@ -73,7 +73,7 @@ Superpowers tested wordings head to head. Where the output's shape was the probl
 
 ## Where evals live
 
-I counted a repository as having evals if it holds prompts with expected agent behaviour. Unit tests of scripts and text checks do not count.
+A repository counts as having evals if it holds prompts with expected agent behaviour. Unit tests of scripts and text checks do not count.
 
 | Location | Count | Repositories |
 |---|---|---|
@@ -82,9 +82,9 @@ I counted a repository as having evals if it holds prompts with expected agent b
 | A separate repository | 3 | [superpowers][sp-evals] (public), [Azure][az-repo] (in the upstream repository it is synced from), [HashiCorp][hc-agents] (private; public fixtures are forbidden) |
 | None published | 19 | anthropics/skills, Google, Cloudflare, Supabase, Hugging Face, AWS, Cirrus, CSCS, ALCF, NERSC, LBL, Purdue, RIKEN, DRAC, Yale, NAIVlab, hpc-experiments, NSCC agent, plgrid-run |
 
-Total: 34 repositories. AWS says its skills had "thorough end-to-end evaluations" but publishes none that I could find ([README][aws-readme]). CSCS and ALCF test their scripts and text, not agent behaviour.
+Total: 34 repositories. AWS says its skills had "thorough end-to-end evaluations" but no published ones were found ([README][aws-readme]). CSCS and ALCF test their scripts and text, not agent behaviour.
 
-**For us** (my inference): `evals/` at the plugin root, beside the skill folder, works with `claude plugin eval` and keeps cases out of the folder the agent reads.
+**A fitting place** [inference]: `evals/` at the plugin root, beside the skill folder, works with `claude plugin eval` and keeps cases out of the folder the agent reads.
 
 **The tools explain the split.** The specification's guide ([evaluating skills][as-eval]) and Anthropic's skill-creator ([line 145][sc-145]) put `evals/evals.json` inside the skill directory; Anthropic's packager then strips a root `evals/` from the shipped package ([package_skill.py][sc-pack]). `claude plugin eval` instead looks for `evals/` at the plugin root, accepts another path, and hides the case files from the agent under test ([plugin evals][cc-evals]). UC Davis shows why hiding matters: a baseline agent read the assertion list from its own run directory ([BENCHMARKS.md][ucd-leak]).
 
@@ -92,9 +92,9 @@ Total: 34 repositories. AWS says its skills had "thorough end-to-end evaluations
 
 - NVIDIA's Slurm skill carries a "PASS" that rests on one task, run once, which asks the agent to read the skill and outline its steps ([BENCHMARK.md][nv-bench], [evals.json][nv-evals]).
 - Runpod says of its eval files: "They are not executed" ([AGENTS.md][rp-notrun]).
-- SkyPilot's evals still expect `sky api status` ([evals.json][sky-evals]), while the skill now says `sky api info` ([SKILL.md][sky-info]).
+- SkyPilot's evals expect `sky api status` ([evals.json][sky-evals]), while the skill says `sky api info` ([SKILL.md][sky-info]).
 
-The best practice I found is WCSS's: paste real `sacct` output into the prompt so no cluster is needed, score against a no-skill baseline, and "Write the expectations about behaviour, never about today's numbers" ([evals README][wcss-evalrule]). It reports gains of +0.20 to +1.00 on nine of ten cases, at three runs each ([README][wcss-results]), and treats differences under about 0.2 as noise. Isambard derives its expectations from the docs rather than the skill, "so a case fails when the skill has drifted" ([evals.json][isa-evals]).
+The best practice found is WCSS's: paste real `sacct` output into the prompt so no cluster is needed, score against a no-skill baseline, and "Write the expectations about behaviour, never about today's numbers" ([evals README][wcss-evalrule]). It reports gains of +0.20 to +1.00 on nine of ten cases, at three runs each ([README][wcss-results]), and treats differences under about 0.2 as noise. Isambard derives its expectations from the docs rather than the skill, "so a case fails when the skill has drifted" ([evals.json][isa-evals]).
 
 ## Comparison
 
@@ -158,7 +158,7 @@ Words are whitespace-separated, front matter included. "With references" is all 
 
 **Badly**
 
-- Most assume a person is present: "ask the user", "tell the user". NERSC's and Isambard's texts have a person approve or run every job, so they cannot be reused for our reader.
+- Most assume a person is present: "ask the user", "tell the user". NERSC's and Isambard's texts have a person approve or run every job, so they cannot be reused for an agent that works alone.
 - Five of the thirteen (Cirrus, ALCF, LBL, CLIP, UC Davis) leave submitting or cancelling unstated, so the agent has to guess.
 - Waiting is mostly etiquette. Of the thirteen, only UC Davis, Alberta and the NSCC agent name a blocking wait, and only NSCC's separates a failed job from a lost connection.
 - Generic Slurm teaching and copied limits take the space that site facts need.
@@ -166,7 +166,7 @@ Words are whitespace-separated, front matter included. "With references" is all 
 
 ## Worth copying from
 
-1. **CSCS**, for the probe design and the scope sentence: [`cscs-cluster-probes/SKILL.md`][cscs-probes] (question-to-probe table and "Reading the output"), [`probes/probe.sh`][cscs-probe-sh], [`cscs-alps/SKILL.md`][cscs-alps]. Licence CC0-1.0. The skill is 2,623 words because it explains fair share to users; we need its table, not its length.
+1. **CSCS**, for the probe design and the scope sentence: [`cscs-cluster-probes/SKILL.md`][cscs-probes] (question-to-probe table and "Reading the output"), [`probes/probe.sh`][cscs-probe-sh], [`cscs-alps/SKILL.md`][cscs-alps]. Licence CC0-1.0. The skill is 2,623 words because it explains fair share to users; the table is worth copying, not the length.
 2. **NSCC agent**, for the unattended loop: [`SKILL.md`, section 3][nscc-loop] and [`nscc.sh`, `wait`][nscc-sh]. MIT. It drives PBS, so the status query must be rewritten for `sacct`, and its rules hard-code queue limits.
 3. **ALCF job cards**, for form and tone: [`jobs/qstat.md`][alcf-qstat] and [`jobs/qsub.md`][alcf-qsub]. About 500 words each, no limits, a "verified on" note. The repository has no licence file, so copy the structure and not the text.
 
@@ -184,26 +184,26 @@ Single ideas to take: WCSS's [`preflight.sh`][wcss-preflight] affordability chec
 
 **HPC centres**
 
-- **Isambard.** Grew from 9 skills in November to 17, and gained evals (the Slurm file first appears on 2026-12-08). The authoring rules prefer commands over values ([AGENTS.md][isa-agents]), yet the Slurm skill still carries a [table of limits][isa-table].
-- **Cirrus.** Adapted from Isambard's; unchanged since October. Shows how copied numbers go wrong.
-- **CSCS.** The separate skills repository was [archived][cscs-old] in December; the skills live beside the documentation, so both change in one review ([publishing page][cscs-publish]). A smoke test must pass before a skill is published.
-- **ALCF.** PBS, not Slurm. Each card has a `last_verified` month and is flagged after 180 days; 9 of 24 are flagged now ([INDEX.md][alcf-index]).
-- **NERSC.** One page of rules with links. A promised `perlmutter-compute` skill is not published yet ([README][nersc-readme]).
-- **LBL.** A map from topics to raw documentation pages: the purest "point to the docs" design. The live section is short. The centre's separate [`AGENTS.md` text][lbl-agents] still hard-codes 100 jobs per user.
+- **Isambard.** 17 skills (9 in November), all with evals (the Slurm file dates from 2026-12-08). The authoring rules prefer commands over values ([AGENTS.md][isa-agents]), yet the Slurm skill carries a [table of limits][isa-table].
+- **Cirrus.** Adapted from Isambard's; last commit in October. Shows how copied numbers go wrong.
+- **CSCS.** The skills live beside the documentation, so both change in one review ([publishing page][cscs-publish]). The separate skills repository is [archived][cscs-old] (December). A smoke test must pass before a skill is published.
+- **ALCF.** PBS, not Slurm. Each card has a `last_verified` month and is flagged after 180 days; 9 of 24 are flagged ([INDEX.md][alcf-index]).
+- **NERSC.** One page of rules with links. A promised `perlmutter-compute` skill is not published ([README][nersc-readme]).
+- **LBL.** A map from topics to raw documentation pages: the purest "point to the docs" design. The live section is short. The centre's separate [`AGENTS.md` text][lbl-agents] hard-codes 100 jobs per user.
 - **Purdue RCAC.** The same six files per cluster, generated from one data model. Good on ["Ground yourself before acting"][pur-ground]; the partition table is hard-coded.
 - **RIKEN R-CCS.** Clear submit and monitor text, but every step calls its MCP server, so little transfers.
 - **CLIP (Vienna BioCenter).** Nine cluster skills. [cbe-queue][clip-queue] says to read weights and limits live, then prints dated values as a reading guide.
 - **DRAC / University of Alberta.** The [site policy file][drac-policy] is short and suits an agent that works alone. Guardrails also exist as [harness settings][drac-settings].
-- **UC Davis.** Official centre skill with the most candid [benchmark notes][ucd-repo-bench]. Its text claims to supersede any user skill, which is worth noticing if skills are ever combined.
+- **UC Davis.** Official centre skill with the most candid [benchmark notes][ucd-repo-bench]. Its text claims to supersede any user skill, which matters if skills are combined.
 
 **Individuals**
 
-- **WCSS.** Unchanged since 2026-09-21. Every fact has a claim ID that [`verify.sh`][wcss-verify] re-checks. At 15,307 words with references it is larger than we want.
+- **WCSS.** Last commit 2026-09-21. Every fact has a claim ID that [`verify.sh`][wcss-verify] re-checks. At 15,307 words with references it is large.
 - **NSCC agent.** The only one that names the job as "submit, wait, read logs, catch failures, fix, resubmit, report".
 
-**Opened for specific questions**
+**Others**
 
-- [`ofurman/plgrid-skill`][plg]: new to us, for Helios and Athena. 386 words, no bundled tools; says to inspect `hpc-grants` and `hpc-fs` before trusting a written value.
+- [`ofurman/plgrid-skill`][plg]: for Helios and Athena. 386 words, no bundled tools; says to inspect `hpc-grants` and `hpc-fs` before trusting a written value.
 - [`NAIVlab/run-skills`][naiv]: records what the user has approved and checks each launch against it. The idea is good; the skill is 3,379 dense words.
 - [`hpc-experiments`][hx-slurm]: "Transport ≠ failure"; a plan must be approved once, then a supervisor runs it.
 
@@ -211,10 +211,10 @@ Single ideas to take: WCSS's [`preflight.sh`][wcss-preflight] affordability chec
 
 - No repository measures compute saved, queue time lost, or unattended operation over multi-day queues.
 - The word counts and the limits/lookups counts are mechanical. Use them to rank, not as exact figures.
-- "None published" means I found no eval files in the public repository; private ones may exist.
+- "None published" means that no eval files were found in the public repository; private ones may exist.
 - Purdue's deployed `/etc/agents.d` was not seen, only the generated source.
-- Clemson documents two Palmetto skills that ask before submitting or cancelling ([page][clemson]); I found no public source for them.
-- Four web searches surfaced no skills from LUMI, TACC, NCSA, SDSC, Jülich or CINECA. That is weak evidence of absence.
+- Clemson documents two Palmetto skills that ask before submitting or cancelling ([page][clemson]); no public source for them was found.
+- No skills from LUMI, TACC, NCSA, SDSC, Jülich or CINECA were found, which is weak evidence of absence.
 
 [cscs-alps]: https://github.com/eth-cscs/cscs-docs/blob/0dd398218622a17d00a1ca9eda33501be13b4b8f/skills/cscs-alps/SKILL.md#L10 "accessed 2026-12-28"
 [cscs-probes]: https://github.com/eth-cscs/cscs-docs/blob/0dd398218622a17d00a1ca9eda33501be13b4b8f/skills/cscs-cluster-probes/SKILL.md "accessed 2026-12-28"

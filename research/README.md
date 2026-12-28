@@ -12,15 +12,13 @@ decision, its reason and its evidence.
 | What do the skill format and the vendors recommend? | [`guidance-and-specs`](reports/guidance-and-specs.md) |
 | What makes a skill help, and how can it be tested? | [`evaluating-skills`](reports/evaluating-skills.md) |
 | Which papers matter, and what do they say? | [`papers.md`](papers.md) |
-| All sources | [`sources/`](sources): cited, and opened |
+| All sources | [`sources.tsv`](sources.tsv) |
 
 ## Before you rely on it
 
-- Sources were opened on 2026-12-28. Agent tools change quickly, so check their
+- The sources are as of 2026-12-28. Agent tools change quickly, so check their
   documentation.
-- Nearly all papers are preprints, and some were read only as abstracts. The reports mark
+- Nearly all papers are preprints. For some, only the abstract was used; the reports mark
   those.
 - What agent tools do comes from their documentation and source code. Only OpenCode was
   tried.
-- The `evidence` column in `sources/cited.tsv` says how a source was traced. It does not
-  say that the source was understood correctly.

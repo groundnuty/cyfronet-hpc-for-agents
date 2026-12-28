@@ -1,14 +1,14 @@
 # One skill, four tools, many models: what differs and what to do
 
-Researched 2026-12-28. Every URL below was accessed 2026-12-28. The spec, packaging and installers are
-covered in `guidance-and-specs.md`.
+All sources accessed 2026-12-28. The spec, packaging and installers are covered in
+[`guidance-and-specs.md`](guidance-and-specs.md).
 
 Labels: **[M]** measured result, **[O]** official statement (vendor docs or changelog),
-**[S]** read in source code, **[R]** user report, not confirmed by us, **[I]** our inference.
+**[S]** source code, **[R]** user report, unconfirmed, **[I]** inference.
 
-Versions installed here: Claude Code 2.1.355, codex-cli 0.175.0, OpenCode 2.0.20,
-agy 1.6.4, gemini 0.46.0. The docs describe newer releases (Codex source tag 0.177.4,
-OpenCode 2.6.7). No model session was started and no cluster was contacted.
+Basis: documentation and source code (Codex source tag 0.177.4, OpenCode 2.6.7). Nothing was
+tried with a model or on a cluster. Versions used for comparison: Claude Code 2.1.355,
+codex-cli 0.175.0, OpenCode 2.0.20, agy 1.6.4, gemini 0.46.0.
 
 ## Answers
 
@@ -17,10 +17,10 @@ OpenCode 2.6.7). No model session was started and no cluster was contacted.
    small model and hurts the strong one. **[I]**, from the evidence in Part 2.
 2. **Plain `ssh` fails or prompts in three of the four tools once their sandbox is on.** Only
    OpenCode runs it straight away, with no prompt and no protection. The skill needs a first
-   step that tells "blocked on my laptop" from "refused by the cluster".
+   step that tells "blocked on the laptop" from "refused by the cluster".
 3. **From Codex CLI 0.176.0 the model by default sees only a skill's name and path, not its description.**
-   The name has to carry the trigger. The Codex installed here (0.175.0) is the last version
-   that shows descriptions, so a local test will pass and then break on upgrade.
+   The name has to carry the trigger. Codex 0.175.0 is the last version that shows descriptions,
+   so a test there will pass and then break on upgrade.
 4. **For open-weight models the main failure is not loading the skill.** Once loaded, mid-tier
    open models followed it about as well as frontier ones in the best study. A one-line
    pointer in the always-loaded instruction file is the cheapest fix. **[I]**
@@ -48,14 +48,14 @@ OpenCode 2.6.7). No model session was started and no cluster was contacted.
 The spec itself asks for a body under 500 lines and 5,000 tokens and references one level deep [O24].
 Anthropic also says to test a skill with every model it is meant for [O25].
 
-Three rows need explaining.
+Notes on three rows:
 
 - **`$1` in the body.** Claude Code replaces `$0` to `$9` and `$ARGUMENTS` in `SKILL.md` when
   the skill is called with arguments [O1]. An `awk '{print $1}'` example would be rewritten.
   The escape (`\$1`) would show up literally in the other tools. Put such snippets in a
   reference file or a script. **[I]**
 - **Injection.** Only Claude Code runs `` !`cmd` `` when a skill loads. The Codex, OpenCode and
-  Gemini CLI skill code we read has no such step [S1 to S3]; OpenCode's applies to custom commands
+  Gemini CLI skill code cited here has no such step [S1 to S3]; OpenCode's applies to custom commands
   only. Cursor and VS Code do not mention it, which is not proof. In Claude Code, "A failed command
   aborts the entire skill invocation" [O1], so an injected `ssh` that fails would make the
   whole skill unloadable.
@@ -104,7 +104,7 @@ targets, and `rm -rf "$VAR"` with an unknown value [O6]. Cancel jobs by ID and w
 | Hangs, or asks for a password or code | Interactive login needed | Stop and ask the user to log in |
 
 Connection sharing (`ControlMaster`) needs a local Unix socket. Claude Code blocks sockets it
-was not told about; we found no Codex or Antigravity statement on ssh sockets.
+was not told about; no Codex or Antigravity statement on ssh sockets was found.
 
 ## Compatibility table
 
@@ -135,8 +135,8 @@ Sources: Claude Code [O1, O6b], Codex [O10, O12], OpenCode [O11, O11b], Antigrav
 
 - **Gemini CLI** reads `.agents/skills` and `.gemini/skills` at both levels, and workspace beats
   user. It needs both `name` and `description`, and asks the user before it loads a skill
-  [O16, S3]. Its README now limits it to enterprise licences and sends others to Antigravity CLI.
-- **Cursor**: its docs now redirect to docs.grok.com under the name Grok Build, with two surfaces.
+  [O16, S3]. Its README limits it to enterprise licences and sends others to Antigravity CLI.
+- **Cursor**: its docs redirect to docs.grok.com under the name Grok Build, with two surfaces.
   The Agents Window reads `.agents`, `.cursor`, `.claude` and `.codex` skill folders. The terminal UI
   reads `.grok/skills` in the project, and `~/.grok/skills` and `~/.agents/skills` for the user.
   Only `~/.agents/skills` works in both. The Agents Window honours `paths` and
@@ -153,10 +153,10 @@ Sources: Claude Code [O1, O6b], Codex [O10, O12], OpenCode [O11, O11b], Antigrav
   re-mentioned" [S1]. A job that finishes hours later will often be handled without the skill
   text. The resume prompt or the notes file should say which skill to load again. **[I]**
 - **Claude Code re-attaching it.** One open report says a manual `/compact` did not [R2].
-- **Being listed after compaction.** Fixed in Claude Code, after a report that long sessions lost
-  the whole list [R3].
+- **Being listed after compaction.** One report says that long Claude Code sessions lost the whole
+  list; it is closed as completed [R3].
 - **Codex network settings.** An open macOS report says `network_access = true` is ignored [R4].
-  The same report against the app is closed [R5]. We did not test either.
+  The same report against the app is closed [R5]. Neither was tried.
 
 ## Part 2: does it depend on the model?
 
@@ -233,7 +233,7 @@ Measurements point the same way, but come from software work, where models alrea
 Site-specific cluster facts are the opposite case: no model knows them. SkillsBench found the
 largest gains in domains its authors describe as underrepresented in training data. **[M]** [P1]
 
-### The closest study to ours
+### The closest study
 
 A Pegasus workflow team wrote skills with a frontier model, then ran 21 open models served free by
 US research infrastructure, inside a gateway built on OpenCode [P15]. **[M]**
@@ -285,7 +285,7 @@ Do not run every tool with every model. Antigravity's docs list Gemini and Claud
 enterprise gateway. Codex accepts only providers that speak the Responses API [O12]. OpenCode is
 the natural place for open-weight models.
 
-| Cell | Tool | Model | What it tells us |
+| Cell | Tool | Model | What it shows |
 | --- | --- | --- | --- |
 | A | Claude Code | Current Opus or Sonnet | Too much instruction? |
 | B | Codex CLI 0.176 or later | Current GPT-6 family | Name-only triggering, escalation |
@@ -322,15 +322,15 @@ before blaming the model. Keep the grader's files where the agent cannot reach t
 
 ## Gaps
 
-- **No measured study** of skill use in Antigravity, or of Codex since it dropped descriptions.
+- **No measured study** of skill use in Antigravity, or of Codex without descriptions.
 - **No study** of whether small models skip reference files more often than strong ones do.
 - **No with-and-without result for Gemma 4 31B**. Published numbers for
   this size are Nemotron 3 Nano 30B, a 27B Qwen model and Gemma 3 27B.
 - **Not documented:** symlinks and background limits in Antigravity; whether the Codex app and IDE
   also hide descriptions (the docs name only the CLI); ssh sockets in Codex and Antigravity.
-- **Not tested by us:** everything in the ssh table comes from docs and source code. Step 2 is there
-  to check it.
-- SkillsBench does not state token cut-offs for its length groups in the sections we read.
+- **Not tried:** everything in the ssh table comes from docs and source code. Step 2 is there to
+  check it.
+- No token cut-offs for SkillsBench's length groups were found (paper read in part).
 - The issue trackers were sampled, not searched in full.
 
 ## Sources
@@ -397,11 +397,11 @@ before blaming the model. Keep the grader's files where the agent cannot reach t
   codex-rs/prompts/templates/: https://github.com/openai/codex/tree/rust-v0.177.4
 - [S2] anomalyco/opencode at 730406d: packages/core/src/skill.ts, skill/instructions.ts,
   config/plugin/skill-scan.ts, config/plugin/skill-file.ts: https://github.com/anomalyco/opencode.
-  These files are identical in release 2.6.7. The installed 2.0.20 differs: for example, it ignores
+  These files are identical in release 2.6.7. Release 2.0.20 differs: for example, it ignores
   `disable-model-invocation`.
 - [S3] google-gemini/gemini-cli at 6506765 (default branch): packages/core/src/skills/skillLoader.ts,
-  packages/core/src/tools/activate-skill.ts. The second file is identical in the installed 0.46.0; the
-  first differs.
+  packages/core/src/tools/activate-skill.ts. The second file is identical in release 0.46.0; the first
+  differs.
 
 **Issues**
 

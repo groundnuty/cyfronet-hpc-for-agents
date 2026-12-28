@@ -7,8 +7,8 @@ You give the agent a task. If it needs HPC, the agent submits the jobs, waits fo
 without wasting your tokens, repairs failures, brings the results back and tells you
 what it used.
 
-**Status:** first version. It passes [four short tests](evals/first-results.md); long runs and GPU
-work are not tested yet. Corrections are welcome.
+**Status:** the skill passes [four short tests](evals/first-results.md). Long runs and GPU work are
+not tested. Corrections are welcome.
 
 ## Getting started
 
@@ -62,7 +62,7 @@ in your tool's instructions helps, above all with smaller models.
 |---|---|
 | [`skills/run-jobs-on-cyfronet-hpc/`](skills/run-jobs-on-cyfronet-hpc/SKILL.md) | The skill: main file, three reference pages, three scripts |
 | [`docs/setup.md`](docs/setup.md) | Installation and permissions, for Claude Code, Codex, OpenCode and Antigravity |
-| [`evals/`](evals/README.md) | Tests on the real clusters, with your own account; [first results](evals/first-results.md) |
+| [`evals/`](evals/README.md) | Tests on the real clusters, with your own account; [results](evals/first-results.md) |
 | [`research/`](research/README.md) | Design decisions with their evidence, reports and papers |
 
 ## The scripts on their own

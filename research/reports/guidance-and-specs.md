@@ -1,16 +1,16 @@
 # Agent skill structure and evaluations: specs and vendor guidance
 
-State of the sources on 2026-12-28. Every bracketed tag links to a page opened that day; full list at the end. Lines marked **Inference** are mine, not a source's.
+State of the sources: 2026-12-28. Bracketed tags link to the sources; full list at the end. Lines marked **Inference** are not a source's statement.
 
 ## Answers
 
-1. **Spec.** Two required fields (`name`, `description`), four optional. The body has no format rules. Changes in 2026 were clarifications only.
+1. **Spec.** Two required fields (`name`, `description`), four optional. The body has no format rules. The changes of 2026 are clarifications only.
 2. **Guidance.** Vendors agree on: short body, only what the agent does not already know, detail in one-level-deep references, freedom matched to fragility. They disagree on description style, on bundling documentation, and on when to write scripts.
 3. **One or several.** No source covers one site with several clusters. The closest published pattern is one skill with one reference file per variant.
 4. **Packaging.** A plain Git repository with `skills/<name>/SKILL.md` reaches every tool. Plugin manifests are an optional layer on top. The version belongs to the distribution, not to `SKILL.md`.
 5. **Evals.** The common convention is `evals/` inside the skill folder. It is not part of the spec, and most installers copy it to users. No source recommends a separate repository.
 
-**Inference, for our design:** one skill with a task-describing name, only the six spec fields, no load-time commands, and `evals/` at the repository root beside `skills/`.
+**Inference, for one site with several clusters:** one skill with a task-describing name, only the six spec fields, no load-time commands, and `evals/` at the repository root beside `skills/`.
 
 ## 1. The spec
 
@@ -24,7 +24,7 @@ State of the sources on 2026-12-28. Every bracketed tag links to a page opened t
 
 - **Size:** "Keep your main `SKILL.md` under 500 lines", with under 5,000 tokens recommended ([spec]).
 - **Folders:** `scripts/`, `references/`, `assets/` are conventions. "A skill directory may contain any files and directories beyond the required `SKILL.md`" ([spec]).
-- **2026 changes:** the file's history shows wording fixes only, such as digits in `name` (May), string-valued `metadata` and the open folder structure (August) ([spec-log]). In November the repository gained governance files under an "AAIF Donation" ([repo-log]).
+- **Stability:** the changes of 2026 are wording fixes, such as digits in `name` (May), string-valued `metadata` and the open folder structure (August) ([spec-log]). Since November the repository has governance files under an "AAIF Donation" ([repo-log]).
 
 Tools enforce this unevenly:
 
@@ -54,16 +54,16 @@ Tools enforce this unevenly:
 | Scripts | "Even if Claude could write a script, pre-made scripts offer advantages" ([anthropic-bp]) | "Prefer instructions over scripts unless you need deterministic behavior or external tooling" ([codex]) |
 | Size | Under 500 lines ([spec]) | "A large upper bound is not a target" ([codex-creator]) |
 
-### Findings that change the design
+### Findings that matter most for a design
 
-**Codex no longer shows descriptions by default.** From 0.176.0 the initial list holds only names and locations. The advice is to "give it a name that describes the task" ([codex]). Version 0.176.1 shipped on 2026-12-11 ([codex-rel]), so older advice that the description does all the triggering no longer holds there.
+**Codex does not show descriptions by default.** From 0.176.0 the initial list holds only names and locations (0.176.1 is dated 2026-12-11, [codex-rel]). The advice is to "give it a name that describes the task" ([codex]). Advice that the description does all the triggering does not hold there.
 
 **Put essentials first.** After compaction Claude Code re-attaches each skill "keeping the first 5,000 tokens of each" ([cc-skills]).
 
 **Stale facts.**
 - Anthropic says not to include information that will become outdated ([anthropic-bp]).
 - An Intel engineer reported that a wrong number planted in a skill was repeated 94% of the time and flagged in 3% of answers ([issue-640]). This is one self-reported measurement in an issue, not a reviewed study.
-- I found no source that states our rule, "name the live command instead of the number". It is an **inference** from the points above.
+- The rule "name the live command instead of the number" is an **inference** from the points above. No source found states it.
 
 **Links have a cost.** Anthropic's enterprise checklist rates URLs and network calls in a skill as a "High" concern for reviewers ([anthropic-ent]).
 
@@ -143,13 +143,13 @@ A spec contributor states that `evals/evals.json` "isn't officially a part of th
 | Gemini CLI, Codex installers | Copied; plain recursive copy ([gemini-install], [codex-install]) |
 | Claude Code plugin | The whole plugin directory is copied, so root `evals/` goes too ([cc-loading]) |
 
-These rows come from reading source code, not from running the installers.
+Basis: source code reading. No installer was run.
 
 Copied evals can reach the agent. OpenCode shows it up to ten supporting files, sorted by path ([opencode-src]), so `evals/` would come before `references/` and `scripts/`. Copilot "automatically discovers all of the files in the skill's directory" ([copilot-add]).
 
 **Inference:** root-level `evals/` keeps test prompts and expected answers away from the agent under every plain-skill installer, and matches the default of `claude plugin eval`.
 
-**A limit for HPC.** When `claude plugin eval` grants Bash, "your home directory and Claude Code configuration are unreadable" and network access is limited to granted domains ([cc-evals]). **Inference:** SSH keys would be unavailable, so tests against a real cluster need our own harness, or fake `ssh`/`sbatch` commands.
+**A limit for HPC.** When `claude plugin eval` grants Bash, "your home directory and Claude Code configuration are unreadable" and network access is limited to granted domains ([cc-evals]). **Inference:** SSH keys would be unavailable, so tests against a real cluster need a separate harness, or fake `ssh`/`sbatch` commands.
 
 ## Sources
 
@@ -163,7 +163,7 @@ All accessed 2026-12-28.
 | [as-bp] | agentskills.io, best practices for skill creators |
 | [as-desc] | agentskills.io, optimizing descriptions |
 | [as-eval] | agentskills.io, evaluating skills |
-| [issue-46] | Spec issue 46, versioning (comments read through the API) |
+| [issue-46] | Spec issue 46, versioning (comments, GitHub API) |
 | [issue-124] | Spec issue 124, dynamic context injection |
 | [issue-238] | Spec issue 238, where `evals.json` resides |
 | [issue-640] | Spec issue 640, placebo baseline and planted values |
@@ -208,12 +208,12 @@ All accessed 2026-12-28.
 ## Gaps
 
 - **Several clusters at one site:** no spec or vendor guidance found.
-- **Separate eval repository:** no source recommends or discusses it. I ran one dedicated search.
-- **Load-time commands in Codex, Cursor and Copilot:** I found no mention, which does not prove they lack the feature.
-- **Installers:** read, not run. A dry run should confirm the copy table before we rely on it.
-- **Claude Code and root `plugin.json`:** the evals page accepts one, but I found no statement that Claude Code supports the Agent Plugins format.
-- **Conflict inside Anthropic's docs:** the best-practices page says there is no built-in way to run evals, while Claude Code documents `claude plugin eval` (v2.1.269 or later). I treat the Claude Code page as current.
-- **openai/skills is deprecated** in its own README. I used the skill-creator in `openai/codex` instead, so older quotes from the deprecated copy may still circulate.
+- **Separate eval repository:** no source found recommends or discusses it.
+- **Load-time commands in Codex, Cursor and Copilot:** no mention found, which does not prove that they lack the feature.
+- **Installers:** the copy table is not confirmed by a run.
+- **Claude Code and root `plugin.json`:** the evals page accepts one, but no statement was found that Claude Code supports the Agent Plugins format.
+- **Conflict inside Anthropic's docs:** the best-practices page says there is no built-in way to run evals, while Claude Code documents `claude plugin eval` (v2.1.269 or later). The Claude Code page is taken as current here.
+- **openai/skills is deprecated** in its own README. The skill-creator quoted here is the one in `openai/codex`; quotes from the deprecated copy may still circulate.
 
 [spec]: https://agentskills.io/specification.md
 [spec-log]: https://api.github.com/repos/agentskills/agentskills/commits?path=docs/specification.mdx&per_page=60

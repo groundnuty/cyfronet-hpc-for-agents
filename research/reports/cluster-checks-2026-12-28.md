@@ -1,11 +1,11 @@
 # What the clusters offer an agent (checked 2026-12-28)
 
-Read-only checks on the login nodes of Athena, Ares and Helios, and a few small
-test jobs on Ares and Helios.
+Evidence: read-only checks on the login nodes of Athena, Ares and Helios, and a few
+small test jobs on Ares and Helios.
 
 ## Learning that a job changed state
 
-| Mechanism | Athena | Ares | Helios | Usable by us |
+| Mechanism | Athena | Ares | Helios | Usable by a normal user |
 |---|---|---|---|---|
 | `--mail-type` (`MailProg` set in `scontrol show config`) | set | set | set | Yes. Emails arrived from Ares and Helios without `--mail-user`; Athena was not tried. Six Cyfronet docs pages do not mention it |
 | `strigger` | administrators only | same | same | No. Man page: "This command can only set triggers if run by the user SlurmUser unless SlurmUser is configured as user root" |
@@ -30,8 +30,8 @@ test jobs on Ares and Helios.
 
 ## Why numbers must be read live
 
-- Helios's MOTD now deletes all of `$SCRATCH` after **30** days without a job.
-  On 2026-11-30 it was **20** days.
+- Helios's MOTD gave **20** days without a job as the limit for deleting all of
+  `$SCRATCH` on 2026-11-30, and **30** days on 2026-12-28.
 - Helios runs a newer major version of Slurm than Athena and Ares.
 - `MaxArraySize` is 10001 on Helios and 20001 on the others; `plgrid-now`
   allows 1 h on Athena and 12 h on Ares and Helios.
@@ -78,4 +78,4 @@ Follow-up jobs and parallel steps, on both clusters:
 - Two parallel steps started with `--overlap` ran on the same two cores. With
   `--exact` each had its own.
 
-Athena was not tested, because every job there needs a GPU.
+No test jobs ran on Athena, because every job there needs a GPU.
