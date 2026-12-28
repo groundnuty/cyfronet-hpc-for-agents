@@ -1,0 +1,311 @@
+agent	how	url	cited_in
+evaluation	download	https://agentskills.io/llms.txt	
+evaluation	download	https://agentskills.io/skill-creation/evaluating-skills.md	guidance-and-specs
+evaluation	download	https://api.github.com/repos/NVIDIA/skills/git/trees/main?recursive=1	
+evaluation	download	https://api.github.com/repos/aboucaud/benchmarking-hpc-skills	
+evaluation	download	https://api.github.com/repos/aboucaud/benchmarking-hpc-skills/git/trees/main?recursive=1	
+evaluation	download	https://api.github.com/repos/anthropics/skills/contents/skills/skill-creator	
+evaluation	download	https://api.github.com/repos/obra/superpowers/contents/	
+evaluation	download	https://api.github.com/repos/obra/superpowers/contents/skills/writing-skills/references	
+evaluation	download	https://api.github.com/repos/obra/superpowers/contents/tests	
+evaluation	download	https://arxiv.org/html/2605.19743v3	
+evaluation	download	https://arxiv.org/html/2612.01715v1	
+evaluation	download	https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills	evaluating-skills
+evaluation	download	https://code.claude.com/docs/en/plugin-eval.md	
+evaluation	download	https://code.claude.com/docs/en/plugin-evals.md	guidance-and-specs, evaluating-skills, harness-and-model-differences
+evaluation	download	https://code.claude.com/docs/llms.txt	
+evaluation	download	https://developer.nvidia.com/blog/evaluating-ai-agent-skill-performance-with-nvidia-skillevaluator/	evaluating-skills
+evaluation	download	https://developers.openai.com/blog/eval-skills.md	
+evaluation	download	https://docs.nvidia.com/skills/evaluating-agent-skills.md	
+evaluation	download	https://docs.nvidia.com/skills/skillevaluator/custom-graders.md	
+evaluation	download	https://docs.nvidia.com/skills/skillevaluator/tier3-live-evaluation.md	
+evaluation	download	https://docs.nvidia.com/skills/skillevaluator/tier3-results.md	
+evaluation	download	https://docs.nvidia.com/skills/skillevaluator/tier3-run-options.md	
+evaluation	download	https://docs.nvidia.com/skills/skillevaluator/tier3-run-reference.md	
+evaluation	download	https://langfuse.com/blog/2026-12-01-how-to-evaluate-an-agent-skill.md	
+evaluation	download	https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md	guidance-and-specs, harness-and-model-differences
+evaluation	download	https://raw.githubusercontent.com/NVIDIA/SkillEvaluator/main/README.md	
+evaluation	download	https://raw.githubusercontent.com/Zhanyl-tech/slurm-rca-bench/main/README.md	
+evaluation	download	https://raw.githubusercontent.com/aboucaud/benchmarking-hpc-skills/main/LICENSE	
+evaluation	download	https://raw.githubusercontent.com/aboucaud/benchmarking-hpc-skills/main/README.md	
+evaluation	download	https://raw.githubusercontent.com/aboucaud/benchmarking-hpc-skills/main/benchmark/landscape.md	
+evaluation	download	https://raw.githubusercontent.com/aboucaud/benchmarking-hpc-skills/main/docs/full-matrix-results.md	
+evaluation	download	https://raw.githubusercontent.com/aboucaud/benchmarking-hpc-skills/main/skills/candidates/good/hpc-conduct/SKILL.md	
+evaluation	download	https://raw.githubusercontent.com/anthropics/skills/main/skills/skill-creator/SKILL.md	guidance-and-specs
+evaluation	download	https://raw.githubusercontent.com/dbt-labs/dbt-agent-skills/main/evals/README.md	
+evaluation	download	https://raw.githubusercontent.com/giovtorres/slurm-docker-cluster/main/README.md	
+evaluation	download	https://raw.githubusercontent.com/harbor-framework/harbor/main/README.md	
+evaluation	download	https://raw.githubusercontent.com/harbor-framework/harbor/main/docs/content/docs/tasks/index.mdx	
+evaluation	download	https://raw.githubusercontent.com/obra/superpowers/main/RELEASE-NOTES.md	
+evaluation	download	https://raw.githubusercontent.com/obra/superpowers/main/docs/testing.md	
+evaluation	download	https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/SKILL.md	
+evaluation	download	https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/references/testing-skills-with-subagents.md	
+evaluation	download	https://raw.githubusercontent.com/obra/superpowers/main/skills/writing-skills/testing-skills-with-subagents.md	
+evaluation	download	https://raw.githubusercontent.com/prime-radiant-inc/superpowers-evals/main/README.md	
+evaluation	download	https://sighpc.ipsj.or.jp/HPCAsia2024/posters/simakov_abstract.pdf	evaluating-skills
+evaluation	download	https://vercel.com/blog/agents-md-outperforms-skills-in-our-agent-evals	evaluating-skills
+evaluation	download	https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents	evaluating-skills
+evaluation	download	https://www.harborframework.com/docs/agents	evaluating-skills
+evaluation	download	https://www.harborframework.com/docs/llms.txt	
+evaluation	download	https://www.harborframework.com/docs/run-jobs/run-evals	
+evaluation	download	https://www.harborframework.com/docs/tasks	evaluating-skills
+evaluation	download	https://www.harborframework.com/docs/tasks.md	
+evaluation	download	https://www.harborframework.com/docs/tasks/overview	
+evaluation	download	https://www.harborframework.com/docs/tasks/task-tutorial	evaluating-skills
+evaluation	download	https://www.harborframework.com/docs/tutorials/creating-a-task	
+evaluation	download	https://www.harborframework.com/llms.txt	
+evaluation	download	https://www.tbench.ai/registry/terminal-bench-core/head/hydra-debug-slurm-mode	
+guidance	download	https://agent-plugins.org/	guidance-and-specs
+guidance	download	https://agent-plugins.org/clients	
+guidance	download	https://agent-plugins.org/compatible-clients	guidance-and-specs
+guidance	download	https://agent-plugins.org/llms.txt	
+guidance	download	https://agentskills.io/client-implementation/adding-skills-support.md	
+guidance	download	https://agentskills.io/home.md	
+guidance	download	https://agentskills.io/llms.txt	
+guidance	download	https://agentskills.io/skill-creation/best-practices.md	guidance-and-specs
+guidance	download	https://agentskills.io/skill-creation/evaluating-skills.md	guidance-and-specs
+guidance	download	https://agentskills.io/skill-creation/optimizing-descriptions.md	guidance-and-specs
+guidance	download	https://agentskills.io/skill-creation/using-scripts.md	
+guidance	download	https://agentskills.io/specification	
+guidance	download	https://agentskills.io/specification.md	guidance-and-specs, harness-and-model-differences
+guidance	download	https://api.github.com/repos/agentskills/agentskills/commits?path=docs/specification.mdx&per_page=60	guidance-and-specs
+guidance	download	https://api.github.com/repos/agentskills/agentskills/commits?per_page=60	guidance-and-specs
+guidance	download	https://api.github.com/repos/agentskills/agentskills/git/trees/main?recursive=1	
+guidance	download	https://api.github.com/repos/anomalyco/opencode/git/trees/dev?recursive=1	
+guidance	download	https://api.github.com/repos/anthropics/claude-plugins-official/git/trees/main?recursive=1	
+guidance	download	https://api.github.com/repos/cli/cli/git/trees/trunk?recursive=1	
+guidance	download	https://api.github.com/repos/github/awesome-copilot/git/trees/main?recursive=1	
+guidance	download	https://api.github.com/repos/openai/codex/git/trees/main?recursive=1	
+guidance	download	https://api.github.com/repos/openai/codex/releases?per_page=100	guidance-and-specs
+guidance	download	https://api.github.com/repos/openai/codex/releases?per_page=8	
+guidance	download	https://api.github.com/repos/openai/plugins/git/trees/main?recursive=1	
+guidance	download	https://api.github.com/search/issues?q=repo:agentskills/agentskills+dynamic+in:title,body&per_page=20&sort=updated	
+guidance	download	https://api.github.com/search/issues?q=repo:agentskills/agentskills+evals+in:title,body&per_page=30&sort=updated	
+guidance	download	https://api.github.com/search/issues?q=repo:agentskills/agentskills+version+in:title&per_page=30&sort=updated	
+guidance	download	https://claude.com/blog/improving-skill-creator-test-measure-and-refine-agent-skills	evaluating-skills
+guidance	download	https://claude.com/blog/lessons-from-building-claude-code-how-we-use-skills	guidance-and-specs
+guidance	download	https://code.claude.com/docs/en/plugin-evals.md	guidance-and-specs, evaluating-skills, harness-and-model-differences
+guidance	download	https://code.claude.com/docs/en/plugin-marketplaces.md	
+guidance	download	https://code.claude.com/docs/en/plugins	
+guidance	download	https://code.claude.com/docs/en/plugins-reference.md	
+guidance	download	https://code.claude.com/docs/en/plugins.md	
+guidance	download	https://code.claude.com/docs/en/plugins/create.md	
+guidance	download	https://code.claude.com/docs/en/plugins/marketplace-reference.md	
+guidance	download	https://code.claude.com/docs/en/skills.md	guidance-and-specs, harness-and-model-differences
+guidance	download	https://code.claude.com/docs/llms.txt	
+guidance	download	https://code.visualstudio.com/docs/agent-customization/agent-skills-reference	
+guidance	download	https://code.visualstudio.com/docs/agents/reference/agent-skills-reference	guidance-and-specs, harness-and-model-differences
+guidance	download	https://code.visualstudio.com/docs/copilot/customization/agent-skills	
+guidance	download	https://cursor.com/docs/context/skills.md	
+guidance	download	https://cursor.com/docs/skills	guidance-and-specs
+guidance	download	https://cursor.com/llms.txt	
+guidance	download	https://developers.openai.com/blog/eval-skills	guidance-and-specs, evaluating-skills
+guidance	download	https://developers.openai.com/codex/skills	
+guidance	download	https://developers.openai.com/codex/skills.md	guidance-and-specs
+guidance	download	https://developers.openai.com/plugins/build/plugins.md	guidance-and-specs
+guidance	download	https://developers.openai.com/plugins/build/skills.md	guidance-and-specs
+guidance	download	https://docs.github.com/en/copilot/concepts/agents/about-agent-skills	guidance-and-specs
+guidance	download	https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills	
+guidance	download	https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/create-skills	guidance-and-specs
+guidance	download	https://docs.nvidia.com/skills/evaluating-agent-skills.md	
+guidance	download	https://docs.nvidia.com/skills/skillevaluator/eval-datasets.md	guidance-and-specs
+guidance	download	https://github.com[^	
+guidance	download	https://opencode.ai/docs/commands/	guidance-and-specs
+guidance	download	https://opencode.ai/docs/skills/	guidance-and-specs
+guidance	download	https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md	guidance-and-specs, harness-and-model-differences
+guidance	download	https://platform.claude.com/docs/en/agents-and-tools/agent-skills/enterprise.md	guidance-and-specs
+guidance	download	https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview.md	
+guidance	download	https://raw.githubusercontent.com	
+guidance	download	https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/core/src/session/skill.ts	
+guidance	download	https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/core/src/tool/plugin/skill.ts	
+guidance	download	https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/skills.md	guidance-and-specs
+guidance	download	https://skills.cirrus.ac.uk/	guidance-and-specs
+guidance	download	https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills	
+real skills	GitHub API	https://github.com/EPCCed/skills.cirrus.ac.uk	
+real skills	GitHub API	https://github.com/NERSC/coding-agents	
+real skills	GitHub API	https://github.com/argonne-lcf/alcf-agent-skillset	
+real skills	GitHub API	https://github.com/dawidlinek/slurm-wcss-skill	evaluating-skills
+real skills	GitHub API	https://github.com/isambard-sc/skills.isambard.ac.uk	
+real skills	GitHub API	https://github.com/microsoft/GitHub-Copilot-for-Azure	
+real skills	download	https://api.github.com/repos/anthropics/skills	
+real skills	download	https://code.claude.com/docs/en/plugin-evals	skills-in-the-wild
+real skills	download	https://code.claude.com/docs/en/plugin-evals.md	guidance-and-specs, evaluating-skills, harness-and-model-differences
+real skills	download	https://code.claude.com/docs/en/plugins-reference.md	
+real skills	download	https://code.claude.com/docs/en/skills.md	guidance-and-specs, harness-and-model-differences
+real skills	download	https://code.claude.com/docs/llms.txt	
+real skills	download	https://developer.nvidia.com/blog/evaluating-ai-agent-skill-performance-with-nvidia-skillevaluator/	evaluating-skills
+real skills	download	https://docs.cirrus.ac.uk/user-guide/batch/	skills-in-the-wild
+real skills	download	https://docs.cscs.ch/.well-known/agent-skills	
+real skills	download	https://docs.cscs.ch/.well-known/agent-skills/index.json	
+real skills	download	https://docs.cscs.ch/.well-known/skills/index.json	
+real skills	download	https://docs.cscs.ch/agents/	skills-in-the-wild
+real skills	download	https://docs.cscs.ch/agents/index.json	
+real skills	download	https://docs.cscs.ch/generated/clusters/index.json	
+real skills	download	https://docs.rcd.clemson.edu/software/applications/ai_code_assistants/agent_skills_palmetto/	skills-in-the-wild
+real skills	download	https://github.com/	
+real skills	download	https://github.com/([^/	
+real skills	download	https://github.com/NVIDIA/skills	
+real skills	download	https://github.com/agentskills/agentskills	
+real skills	download	https://github.com/eth-cscs/cscs-docs	
+real skills	download	https://github.com/ofurman/plgrid-skill	
+real skills	download	https://github.com/prime-radiant-inc/superpowers-evals	evaluating-skills
+real skills	download	https://github.com/skypilot-org/skypilot	
+real skills	download	https://skills.cirrus.ac.uk/	guidance-and-specs
+tools and models	download	https://antigravity.google/docs/models.md	harness-and-model-differences
+tools and models	download	https://api.github.com/search/issues?per_page=15&sort=reactions&q=repo:anthropics/claude-code+%22.agents/skills%22	
+tools and models	download	https://code.claude.com/docs/.well-known/search?q=.agents%2Fskills%20directory%20AGENTS.md	
+tools and models	download	https://code.claude.com/docs/en/memory.md	
+tools and models	download	https://code.claude.com/docs/en/plugin-evals.md	guidance-and-specs, evaluating-skills, harness-and-model-differences
+tools and models	download	https://code.claude.com/docs/en/settings-reference.md	harness-and-model-differences
+tools and models	download	https://code.visualstudio.com/docs/agents/reference/agent-skills-reference	guidance-and-specs, harness-and-model-differences
+tools and models	download	https://community.openai.com/t/1379522.json	
+tools and models	download	https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra	
+tools and models	download	https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra.md	harness-and-model-differences
+tools and models	download	https://docs.github.com/api/article/body?pathname=/en/copilot/concepts/agents/about-cloud-and-local-sandboxes	
+tools and models	download	https://docs.github.com/api/article/body?pathname=/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills	
+tools and models	download	https://docs.github.com/api/article/body?pathname=/en/copilot/how-tos/use-copilot-agents/coding-agent/create-skills	
+tools and models	download	https://docs.github.com/api/article/body?pathname=/en/copilot/reference/copilot-cli-reference/cli-command-reference	
+tools and models	download	https://github.com/anomalyco/opencode	harness-and-model-differences
+tools and models	download	https://github.com/anomalyco/opencode.git	
+tools and models	download	https://github.com/google-gemini/gemini-cli.git	
+tools and models	download	https://github.com/openai/codex.git	
+tools and models	download	https://learn.chatgpt.com/docs/agent-configuration/agents-md.md	harness-and-model-differences
+tools and models	download	https://learn.chatgpt.com/docs/llms.txt	
+tools and models	download	https://opencode.ai/docs/instructions.md	harness-and-model-differences
+tools and models	download	https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices.md	guidance-and-specs, harness-and-model-differences
+tools and models	download	https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-fable-5-2.md	
+tools and models	download	https://raw.githubusercontent.com/anomalyco/opencode/v2.0.20/packages/core/src/config/plugin/skill.ts	
+waiting	download	https://	
+waiting	download	https://antigravity.google/docs/changelog/	waiting-for-long-jobs
+waiting	download	https://antigravity.google/docs/cli.md	
+waiting	download	https://antigravity.google/docs/cli/gcli-migration	
+waiting	download	https://antigravity.google/docs/cli/headless.md	
+waiting	download	https://antigravity.google/docs/cli/headless/	waiting-for-long-jobs
+waiting	download	https://antigravity.google/docs/cli/overview	
+waiting	download	https://antigravity.google/docs/commands/schedule/	waiting-for-long-jobs
+waiting	download	https://antigravity.google/docs/llms.txt	
+waiting	download	https://antigravity.google/llms.txt	
+waiting	download	https://api.github.com/repos/NAIVlab/run-skills/git/trees/main?recursive=1	
+waiting	download	https://api.github.com/repos/anomalyco/opencode	
+waiting	download	https://api.github.com/repos/anomalyco/opencode/git/trees/HEAD?recursive=1	
+waiting	download	https://api.github.com/repos/openai/codex/releases?per_page=100&page=2	
+waiting	download	https://api.github.com/repos/openai/codex/releases?per_page=100&page=3	
+waiting	download	https://api.github.com/repos/openai/codex/releases?per_page=60	
+waiting	download	https://arxiv.org/abs/2605.14154	waiting-for-long-jobs
+waiting	download	https://arxiv.org/abs/2607.10081	waiting-for-long-jobs
+waiting	download	https://arxiv.org/abs/2609.06181	waiting-for-long-jobs
+waiting	download	https://arxiv.org/abs/2612.00960	waiting-for-long-jobs
+waiting	download	https://arxiv.org/abs/2612.22614	waiting-for-long-jobs
+waiting	download	https://arxiv.org/html/2605.14154	
+waiting	download	https://arxiv.org/html/2607.10081	
+waiting	download	https://arxiv.org/html/2609.06181	
+waiting	download	https://code.claude.com/docs/en/agent-view	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/changelog	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/channels	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/cross-session-messaging	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/env-vars	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/headless	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/hooks	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/interactive-mode	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/mcp	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/mcp.md	
+waiting	download	https://code.claude.com/docs/en/plugins/components.md	
+waiting	download	https://code.claude.com/docs/en/routines	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/scheduled-tasks	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/sessions	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/en/tools-reference	waiting-for-long-jobs
+waiting	download	https://code.claude.com/docs/llms.txt	
+waiting	download	https://cursor.com/changelog	waiting-for-long-jobs
+waiting	download	https://cursor.com/docs/cli/overview	
+waiting	download	https://cursor.com/docs/llms.txt	
+waiting	download	https://cursor.com/llms.txt	
+waiting	download	https://developers.openai.com/codex/changelog	
+waiting	download	https://developers.openai.com/codex/changelog.md	
+waiting	download	https://developers.openai.com/codex/changelog/rss.xml	
+waiting	download	https://developers.openai.com/codex/llms.txt	
+waiting	download	https://docs.csc.fi/computing/usage-policy/	
+waiting	download	https://docs.github.com/api/article/body?pathname=/en/copilot/reference/copilot-cli-reference/cli-command-reference	
+waiting	download	https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference	waiting-for-long-jobs, harness-and-model-differences
+waiting	download	https://docs.grok.com/build/agents-window/cloud-agent/automations	waiting-for-long-jobs
+waiting	download	https://docs.grok.com/build/cli/headless-scripting	waiting-for-long-jobs
+waiting	download	https://docs.grok.com/build/features/background-tasks	waiting-for-long-jobs
+waiting	download	https://docs.grok.com/build/whats-new.md	
+waiting	download	https://docs.nersc.gov/jobs/best-practices/	waiting-for-long-jobs
+waiting	download	https://docs.nersc.gov/jobs/monitoring/	waiting-for-long-jobs
+waiting	download	https://docs.ntfy.sh/publish/	waiting-for-long-jobs
+waiting	download	https://docs.ntfy.sh/subscribe/cli/	waiting-for-long-jobs
+waiting	download	https://docs.rc.fas.harvard.edu/kb/cluster-customs-and-responsibilities/	
+waiting	download	https://docs.rc.fas.harvard.edu/kb/convenient-slurm-commands/	
+waiting	download	https://docs.rc.fas.harvard.edu/kb/fairshare/	
+waiting	download	https://docs.rc.fas.harvard.edu/kb/responsibilities/	waiting-for-long-jobs
+waiting	download	https://docs.rc.fas.harvard.edu/kb/running-jobs/	
+waiting	download	https://docs.tacc.utexas.edu/basics/conduct/	waiting-for-long-jobs
+waiting	download	https://docs.ycrc.yale.edu/clusters-at-yale/job-scheduling/	
+waiting	download	https://export.arxiv.org/api/query	
+waiting	download	https://geminicli.com/docs/	
+waiting	download	https://geminicli.com/llms.txt	waiting-for-long-jobs
+waiting	download	https://github.com/Awni00/slurmkit	waiting-for-long-jobs
+waiting	download	https://github.com/Charlie-Z-work/slurm-mcp-server	waiting-for-long-jobs
+waiting	download	https://github.com/NAIVlab/run-skills	waiting-for-long-jobs
+waiting	download	https://github.com/NAIVlab/run-skills/blob/main/src/remote_run/wait.py	waiting-for-long-jobs
+waiting	download	https://github.com/SchedMD/slurm/blob/slurm-23.11/slurm/slurm.h	waiting-for-long-jobs
+waiting	download	https://github.com/SchedMD/slurm/blob/slurm-23.11/src/sbatch/sbatch.c	waiting-for-long-jobs
+waiting	download	https://github.com/SchedMD/slurm/blob/slurm-23.11/src/slurmctld/job_mgr.c	waiting-for-long-jobs
+waiting	download	https://github.com/SchedMD/slurm/blob/slurm-23.11/src/slurmctld/trigger_mgr.c	waiting-for-long-jobs
+waiting	download	https://github.com/WenzhuoXu/slurm-mcp	waiting-for-long-jobs
+waiting	download	https://github.com/anomalyco/opencode/blob/dev/packages/core/src/plugin/skill/opencode/api/automation.md	waiting-for-long-jobs
+waiting	download	https://github.com/anomalyco/opencode/blob/dev/packages/core/src/tool/plugin/shell.ts	waiting-for-long-jobs
+waiting	download	https://github.com/dongwookim-ml/slurm-mcp	waiting-for-long-jobs
+waiting	download	https://github.com/google-gemini/gemini-cli	waiting-for-long-jobs, harness-and-model-differences
+waiting	download	https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/tools/handlers/sleep.rs	waiting-for-long-jobs
+waiting	download	https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/core/src/unified_exec/async_watcher.rs	waiting-for-long-jobs
+waiting	download	https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/ext/queue/src/service.rs	waiting-for-long-jobs
+waiting	download	https://github.com/openai/codex/blob/rust-v0.180.0/codex-rs/protocol/src/shell_environment.rs	waiting-for-long-jobs
+waiting	download	https://github.com/xpluspro/Awaitless	waiting-for-long-jobs
+waiting	download	https://hpcc.umd.edu/hpcc/help/managing.html	
+waiting	download	https://learn.chatgpt.com/docs/automations	waiting-for-long-jobs
+waiting	download	https://learn.chatgpt.com/docs/changelog	waiting-for-long-jobs
+waiting	download	https://learn.chatgpt.com/docs/config-file/config-reference	waiting-for-long-jobs
+waiting	download	https://learn.chatgpt.com/docs/config-file/environment-variables.md	
+waiting	download	https://learn.chatgpt.com/docs/developer-commands	waiting-for-long-jobs
+waiting	download	https://learn.chatgpt.com/docs/hooks	waiting-for-long-jobs
+waiting	download	https://learn.chatgpt.com/docs/non-interactive-mode	waiting-for-long-jobs
+waiting	download	https://man.openbsd.org/ssh	
+waiting	download	https://man.openbsd.org/ssh_config	waiting-for-long-jobs
+waiting	download	https://opencode.ai/changelog.md	
+waiting	download	https://opencode.ai/docs/build/api.md	
+waiting	download	https://opencode.ai/docs/cli/	waiting-for-long-jobs
+waiting	download	https://opencode.ai/docs/cli/commands/	waiting-for-long-jobs
+waiting	download	https://opencode.ai/docs/llms.txt	
+waiting	download	https://opencode.ai/docs/tools/	waiting-for-long-jobs
+waiting	download	https://opencode.ai/llms.txt	
+waiting	download	https://raw.githubusercontent.com/NAIVlab/run-skills/main/src/remote_run/wait.py	
+waiting	download	https://raw.githubusercontent.com/SchedMD/slurm/slurm-23.11/slurm/slurm.h.in	
+waiting	download	https://raw.githubusercontent.com/SchedMD/slurm/slurm-23.11/src/slurmctld/job_mgr.c	
+waiting	download	https://raw.githubusercontent.com/SchedMD/slurm/slurm-23.11/src/slurmctld/trigger_mgr.c	
+waiting	download	https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/core/src/automation.ts	
+waiting	download	https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/core/src/plugin/skill/opencode/api/automation.md	
+waiting	download	https://raw.githubusercontent.com/anomalyco/opencode/dev/packages/opencode/src/tool/shell.ts	
+waiting	download	https://raw.githubusercontent.com/google-gemini/gemini-cli/main/README.md	
+waiting	download	https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/changelogs/index.md	
+waiting	download	https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/headless.md	
+waiting	download	https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/cli/session-management.md	
+waiting	download	https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/sidebar.json	
+waiting	download	https://raw.githubusercontent.com/google-gemini/gemini-cli/main/docs/tools/shell.md	
+waiting	download	https://raw.githubusercontent.com/isambard-sc/skills.isambard.ac.uk/main/README.md	
+waiting	download	https://raw.githubusercontent.com/openai/codex/rust-v0.180.0/codex-rs	
+waiting	download	https://researchcomputing.princeton.edu/support/knowledge-base/slurm	
+waiting	download	https://skills.cirrus.ac.uk/site/plugins/cirrus/skills/slurm/SKILL.html	waiting-for-long-jobs
+waiting	download	https://slurm.schedmd.com/big_sys.html	
+waiting	download	https://slurm.schedmd.com/faq.html	
+waiting	download	https://slurm.schedmd.com/high_throughput.html	
+waiting	download	https://slurm.schedmd.com/job_state_codes.html	waiting-for-long-jobs
+waiting	download	https://slurm.schedmd.com/release_notes.html	
+waiting	download	https://slurm.schedmd.com/sacct.html	waiting-for-long-jobs
+waiting	download	https://slurm.schedmd.com/sbatch.html	waiting-for-long-jobs
+waiting	download	https://slurm.schedmd.com/scrontab.html	waiting-for-long-jobs
+waiting	download	https://slurm.schedmd.com/slurm.conf.html	waiting-for-long-jobs
+waiting	download	https://slurm.schedmd.com/squeue.html	waiting-for-long-jobs
+waiting	download	https://slurm.schedmd.com/strigger.html	waiting-for-long-jobs
+waiting	download	https://slurm.schedmd.com/swait.html	waiting-for-long-jobs
+waiting	download	https://software.llnl.gov/mada-tools/latest/user_guide/supported_servers/scheduler/slurm/	waiting-for-long-jobs

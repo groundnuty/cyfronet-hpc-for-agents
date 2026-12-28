@@ -1,0 +1,7 @@
+# Your account, grant and cluster names for the tests; never commit them
+evals/settings.local.*
+evals/results
+
+.DS_Store
+__pycache__/
+.claude/

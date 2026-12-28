@@ -1,0 +1,41 @@
+agent	query
+real skills	HPC center publishes "agent skills" SKILL.md Slurm cluster documentation Claude Code Codex supercomputer 2026
+real skills	supercomputing centre docs ".well-known/agent-skills" OR "agent skills" Slurm partitions jobs users LUMI OR TACC OR NCSA OR SDSC OR JSC OR CINECA
+real skills	gitlab HPC "SKILL.md" slurm skill computing center users AI agents Princeton OR Utah OR NERSC OR Kempner OR Jülich
+real skills	evaluation of agent skills Slurm job submission skill benefit benchmark with and without skill HPC agents 2026
+tools and models	SkillsBench benchmark agent skills efficacy across models weaker smaller models gain more curated skills arXiv 2026
+tools and models	agent skills open-weight small language models fail to load or follow SKILL.md evaluation arXiv 2026
+tools and models	number of installed agent skills degradation skill selection accuracy large skill library scaling LLM arXiv 2026
+tools and models	instruction following density number of simultaneous instructions benchmark small models vs frontier IFScale "How Many Instructions Can LLMs Follow at Once"
+tools and models	OpenAI GPT-6 prompting guide remove legacy instructions simpler prompts AGENTS.md skills over-prescriptive developers.openai.com
+tools and models	rewriting agent skills for small open-weight models wording ablation explicit steps examples weaker models improve arXiv 2026 skill portability across models
+tools and models	OpenAI "rethinking skills and prompts" GPT-6 Astra skills article
+tools and models	Codex CLI ssh sandbox "network_access" ssh "Could not resolve hostname" OR "Operation not permitted" github issue openai/codex ssh known_hosts ControlMaster 2026
+tools and models	openai/codex issue omit_skill_descriptions 0.176.0 skills not triggering descriptions removed
+tools and models	OpenCode skill tool local model Gemma 4 OR Qwen3.6 does not load skill automatically agent skills not triggered github issue
+tools and models	agent skills progressive disclosure reference files not read weaker models nested references SKILL.md length study arXiv 2026 "references" compliance open-weight
+tools and models	Codex skill instructions lost after compaction SKILL.md not re-read github issue openai/codex 2026
+waiting	Codex CLI background terminal finishes wake agent automatically notify model when background command completes openai/codex issue 2026
+waiting	HPC documentation "squeue" do not run in a loop polling interval minimum seconds "watch squeue" overload scheduler sacct policy
+waiting	Slurm job notifications AI coding agent wait for job completion without polling MCP server skill sbatch webhook ntfy 2026 github
+waiting	arXiv December 2026 LLM agent long-running HPC jobs event-driven resume asynchronous waiting scheduler queue agent harness
+waiting	HPC center user policy "sacct" OR "squeue" "once per minute" OR "every 60 seconds" OR "few minutes" automated scripts querying Slurm AI agents policy login node 2026
+evaluation	SkillsBench benchmark agent skills curated vs self-generated skills pass rate percentage points
+evaluation	evaluating agent skills engineering blog with and without skill baseline evals trigger accuracy Anthropic OpenAI "evals" skills
+evaluation	LLM agent evaluation simulated Slurm cluster docker container benchmark agent submits jobs sbatch sandbox
+evaluation	AI agent benchmark HPC operations Slurm cluster simulated environment "slurmctld" containerized agent tasks submit monitor cancel jobs evaluation 2026
+evaluation	OpenAI developers blog "Testing Agent Skills Systematically with Evals"
+evaluation	Anthropic engineering "Demystifying evals for AI agents" outcome vs transcript grading sandbox trials
+evaluation	benchmark LLM agents live Kubernetes cloud operations mitigation evaluated by system state ITBench AIOpsLab SREGym
+evaluation	Vercel blog AGENTS.md outperforms skills in our agent evals skill not invoked percent of cases
+evaluation	agent skill Slurm HPC cluster SKILL.md evaluation results sbatch agents supercomputing center skills evals github
+evaluation	benchmark LLM agents exceed authorized scope or resource budget autonomous actions irreversible, state-based evaluation sandbox 2026 arXiv overreach
+evaluation	Terminal-Bench OR Harbor OR "Inspect AI" task Slurm cluster docker agent "sbatch" "slurmctld" environment job scheduling task
+evaluation	agent skill testing fake CLI shim mock kubectl aws command stub record commands assert tool calls skill eval operational skills
+evaluation	EPCC Cirrus agent skills Slurm GitHub repository evals tests "cirrus" SKILL.md HPC service skills
+evaluation	Slurm simulator accelerated time emulate cluster without hardware testing scheduler front-end docker "Slurm simulator" 2025 2026
+evaluation	benchmark evaluating LLM agents operating Slurm cluster job submission failure recovery "Slurm" agents benchmark December 2026 OR November 2026 arXiv HPC operations agent evaluation dockerized cluster
+guidance	Copilot CLI OR "VS Code" agent skills SKILL.md dynamic context injection "!`command`" support shell output when skill loads
+guidance	Anthropic blog lessons from building Claude Code how we use skills gotchas section verification scripts 2026
+guidance	where to put agent skill evals: inside skill folder, separate top-level evals directory, or separate repository; exclude evals from install SKILL.md
+guidance	Slurm HPC cluster agent skill SKILL.md supercomputing center official skill multiple clusters references
