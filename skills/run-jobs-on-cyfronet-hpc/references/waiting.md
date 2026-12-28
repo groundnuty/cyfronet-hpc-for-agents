@@ -1,7 +1,8 @@
 # Waiting, follow-up jobs, long queues, many short steps
 
 Let a program wait, not yourself: every check you make costs a turn and fills
-your context. `wait-jobs.sh` asks Slurm often at first and then every five minutes. Do not write your
+your context. `wait-jobs.sh` asks Slurm every 30 seconds at first, then less and
+less often, down to every five minutes. Do not write your
 own `squeue` loop, and avoid `sbatch --wait` for long jobs, because it asks every
 few seconds.
 

@@ -5,7 +5,8 @@
 #   --started   also return as soon as one job has left the queue
 #   --until     return at this time at the latest, e.g. 2027-01-15T12:00 (cluster time)
 #   --every     longest time between checks in seconds, default 300, at least 60.
-#               The first checks come sooner, so that a short job is not waited for too long.
+#               Checks start every 30 s and slow down with time, so that the end of a job
+#               is noticed after about a tenth of its run time.
 # Exit: 0 all completed successfully | 1 all ended, not all successfully
 #       2 with --started: at least one left the queue, not all have ended
 #       3 the --until time came first; the report shows every job's state
@@ -78,16 +79,22 @@ report() {  # EXIT-CODE HEADLINE
   exit "$1"
 }
 
-rec='' misses=0 grow=20
+rec='' misses=0 left='' since=$(date +%s)
 while :; do
-  nap=$((grow < every ? grow : every)); grow=$((nap * 2))
+  nap=$((($(date +%s) - since) / 10))
+  [ $nap -ge 30 ] || nap=30
+  [ $nap -le "$every" ] || nap=$every
   if check; then
     misses=0
     if ! grep -qE "\|($queued|$active)\|" <<<"$rec"; then
       grep -qv '|COMPLETED|' <<<"$rec" && report 1 "ENDED, not all successfully"
       report 0 "ENDED, all successfully"
     fi
-    [ -n "$started" ] && grep -qvE "\|($queued)\|" <<<"$rec" && report 2 "LEFT THE QUEUE, at least one job"
+    if grep -qvE "\|($queued)\|" <<<"$rec"; then
+      [ -z "$started" ] || report 2 "LEFT THE QUEUE, at least one job"
+      # However long it was queued, a job that has just started may be short.
+      [ -n "$left" ] || { left=1 since=$(date +%s) nap=30; }
+    fi
   else
     misses=$((misses + 1))
     # A new job, or one that just ended, needs a moment. A mistyped ID should not cost an hour.

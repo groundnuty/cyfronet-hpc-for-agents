@@ -164,6 +164,10 @@ ssh ares -o ServerAliveInterval=60 'bash -l cyfronet-hpc/wait-jobs.sh <jobid>[,<
 If your tool cuts off long commands and cannot run them in the background, call it
 with the longest limit your tool allows and repeat it until it reports.
 
+The script notices the end of a job after about a tenth of its run time, five minutes at
+most. If you learn earlier that the job has ended, for example because the user asked you
+to check, stop its waiting command.
+
 Leave out `--until` if nothing depends on the time. With a deadline, set it early
 enough to try something else. If your tool does not wake you when a background
 command ends (Codex does not), or you may be closed before the job ends, read
@@ -188,6 +192,9 @@ command ends (Codex does not), or you may be closed before the job ends, read
   and worker counts from `$SLURM_CPUS_PER_TASK`.
 - **`$SCRATCH` is cleaned** by file age, and completely if you submit no job for
   some time.
+- **`tail -f` with a filter behind it stays running** on the login node after the
+  connection is closed. Filter on your side: `ssh ares 'tail -f <log>' | grep <text>`.
+  The same goes for commands you give to the user.
 - **Finished jobs disappear** from `squeue` and `scontrol` within seconds. Use
   `sacct`. There is no `seff`.
 - **MPI programs start with `mpiexec`:** https://docs.hpc.cyfronet.pl/software/openmpi
