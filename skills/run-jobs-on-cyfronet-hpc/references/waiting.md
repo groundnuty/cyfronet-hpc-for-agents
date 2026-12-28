@@ -17,9 +17,9 @@ few seconds.
 From the tools' documentation in December 2026. Check `--help` if a command is
 rejected.
 
-If yours does not wake you, or the terminal may be closed, let a script on the
-user's machine wait and then resume you. Ask the user first: it connects by
-itself, and the resumed session has nobody to approve commands. Your open session must be closed
+If yours does not wake you, or the terminal may be closed, a script on the user's
+machine can wait and then resume you. Offer it, and set it up only if the user agrees:
+it connects by itself, and the resumed session has nobody to approve commands. Your open session must be closed
 first, or two agents work on the same jobs. Save it in the
 project, fill in the values, and start it with
 `tmux new -d -s wait-<jobid> 'bash wait-and-resume.sh'`:

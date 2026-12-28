@@ -42,8 +42,8 @@ If a command is not found, use a login shell: `ssh ares 'bash -lc "squeue --me"'
 
 | Message | Cause and action |
 |---|---|
-| `Operation not permitted`, `Network is unreachable`, `Could not resolve host` | The sandbox of your own tool. Ask to run the same command outside it |
-| `Permission denied` | Try once outside the sandbox, then ask the user to fix their key. Do not keep trying: repeated failures block the address |
+| `Operation not permitted`, `Network is unreachable`, `Could not resolve host` | Probably the sandbox of your own tool. Tell the user, and ask them to allow this command. Do not work around the sandbox |
+| `Permission denied` | The login was refused, or the sandbox hides the key. Stop and show the user the message. Do not keep trying: repeated failures block the address |
 | `HOST IDENTIFICATION HAS CHANGED` | Ask the user. Do not delete keys or turn the check off |
 | Asks for a password, or hangs | Ask the user to make `ssh ares true` work without a prompt |
 
