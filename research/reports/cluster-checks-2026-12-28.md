@@ -43,7 +43,6 @@ small test jobs on Ares and Helios.
 | Containers on compute nodes | works | works |
 | `apptainer exec docker://debian:12-slim` | works | works |
 | Internet over HTTPS (PyPI, GitHub, Docker Hub) | yes | yes |
-| `docs.hpc.cyfronet.pl` from a job | refused | refused |
 | `sbatch` from inside a job | refused | refused |
 | `$TMPDIR` | on Lustre scratch | on Lustre scratch, although its path is `/tmp/<job>` |
 | Start predicted by `sbatch --test-only` | at once | 42 hours later |
