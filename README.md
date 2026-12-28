@@ -12,21 +12,20 @@ not tested. Corrections are welcome.
 
 ## Getting started
 
-**1. Install the skill.** One command for the tool you use (needs [Node.js](https://nodejs.org)):
+**1. Install the skill** with the [GitHub CLI](https://cli.github.com) (version 2.90 or newer; you
+do not have to log in):
 
 | Tool | Install |
 |---|---|
-| Claude Code | `npx skills add groundnuty/cyfronet-hpc-for-agents -g -a claude-code` |
-| Codex | `npx skills add groundnuty/cyfronet-hpc-for-agents -g -a codex` |
-| OpenCode | `npx skills add groundnuty/cyfronet-hpc-for-agents -g -a opencode` |
-| Antigravity | `npx skills add groundnuty/cyfronet-hpc-for-agents -g -a antigravity` |
-| Several, or another tool | `npx skills add groundnuty/cyfronet-hpc-for-agents -g`, then choose |
+| Claude Code | `gh skill install groundnuty/cyfronet-hpc-for-agents run-jobs-on-cyfronet-hpc --scope user --agent claude-code` |
+| Codex | `gh skill install groundnuty/cyfronet-hpc-for-agents run-jobs-on-cyfronet-hpc --scope user --agent codex` |
+| OpenCode | `gh skill install groundnuty/cyfronet-hpc-for-agents run-jobs-on-cyfronet-hpc --scope user --agent opencode` |
+| Antigravity | `gh skill install groundnuty/cyfronet-hpc-for-agents run-jobs-on-cyfronet-hpc --scope user --agent antigravity` |
 
-With the GitHub CLI instead:
-`gh skill install groundnuty/cyfronet-hpc-for-agents run-jobs-on-cyfronet-hpc --scope user --agent claude-code`.
-By hand: copy [`skills/run-jobs-on-cyfronet-hpc`](skills/run-jobs-on-cyfronet-hpc) into the
-skills folder of your tool. Update later with `npx skills update -g`. If the installer offers
-another skill, `find-skills`, you can say no: this one does not need it.
+`gh skill install --help` lists the names of other tools. Without the GitHub CLI, copy the folder
+[`skills/run-jobs-on-cyfronet-hpc`](skills/run-jobs-on-cyfronet-hpc) into the skills folder of
+your tool; [`docs/setup.md`](docs/setup.md#2-install-the-skill) has the commands. Update later with
+`gh skill update run-jobs-on-cyfronet-hpc`.
 
 **2. Check your access.** You need a PLGrid account with an active grant. `ssh ares true` has to
 work without asking for a password; [`docs/setup.md`](docs/setup.md) shows the SSH settings.
