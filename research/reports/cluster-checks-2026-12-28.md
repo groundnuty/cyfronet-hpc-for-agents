@@ -67,6 +67,9 @@ Holding an allocation and running a server in it, on both clusters:
 - Containers saw `$HOME` and `$SCRATCH`, but group storage only with
   `-B "$PLG_GROUPS_STORAGE"`.
 
+Short GPU jobs on Helios: with `--qos=now` one started after one second. For the same
+job without it, `sbatch --test-only` predicted a wait of 15 hours.
+
 Follow-up jobs and parallel steps, on both clusters:
 
 - An `afterok` job stayed in the queue as `DependencyNeverSatisfied` when the

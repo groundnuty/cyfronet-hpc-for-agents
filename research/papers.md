@@ -1,12 +1,9 @@
 # Papers
 
-The 44 papers cited in the research reports. Titles, first authors and dates
-were checked against the arXiv API on 2026-12-28. Nearly all are preprints, and
-some were read only as abstracts; the source lists in the reports mark those.
-PDFs are not stored here. **D** numbers refer to
-[`design-rationale.md`](design-rationale.md).
+What each paper contributes to the design. **D** numbers refer to
+[`design-rationale.md`](design-rationale.md). Nearly all are preprints.
 
-| Paper | Authors, date | Guided | What we took from it | Report |
+| Paper | Authors, date | Decision | What it says | Report |
 |---|---|---|---|---|
 | [More Skills, Worse Agents? Skill Shadowing Degrades Performance When Expanding Skill Libraries](https://arxiv.org/abs/2605.24050) | Hongwen Song and Song Wei, 2026-05 | D1 | Pass rates fell by up to 21% with 202 skills installed, because the wrong one was picked. | [harness](reports/harness-and-model-differences.md) |
 | [One Skill Too Many: How Co-Installed Skills Conflict in Coding Agents](https://arxiv.org/abs/2610.11647) | Chaoliang Yan et al., 2026-10 | D1 | A similar skill installed alongside takes one in five runs from the right one. | [evaluating](reports/evaluating-skills.md) |

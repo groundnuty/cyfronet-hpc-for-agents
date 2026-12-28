@@ -1,23 +1,16 @@
-# Why the skill is designed this way
+# Design decisions
 
-Each decision, the reason for it, and the evidence behind it. Written
-2026-12-28, before the skill. Update a decision here when a test or a new
-source changes it.
+What the skill does, why, and on what evidence.
 
 **Kinds of evidence:** *checked* = seen by us on Athena, Ares or Helios;
 *measured* = a published experiment; *official* = a vendor's or centre's own
 documentation; *practice* = what existing skills do; *judgement* = our own
 reasoning, with no direct source.
 
-## Starting point
+An agent that does its own HPC work needs three things: freedom to run its jobs, a way
+to wait for hours, and the facts it cannot find by itself.
 
-An agent that has to do its own HPC work needs freedom to run its own jobs, a way to
-wait for hours, and only the facts it cannot find by itself. The skill is written from
-scratch for that.
-
-## Decisions
-
-### D1. Write one new skill
+### D1. One skill for all three clusters
 
 - **Why:** similar skills installed together compete with each other, and one
   task often touches several clusters, storage and access at once.
@@ -28,9 +21,9 @@ scratch for that.
 
 ### D2. The reader is one agent that has a task needing HPC
 
-- **Why:** a fleet is an advanced case, and a beginner's tutorial is a
-  different product. One agent with a job to finish is what both share.
-- **Evidence:** *judgement* (the project owner's decision).
+It is not a tutorial for people and not a system for managing many agents.
+
+- **Evidence:** *judgement.*
 
 ### D3. The agent works alone and stops in four cases
 
@@ -41,7 +34,7 @@ cost much more. If several grants fit, it picks the matching one, says which, an
 not move to another after a refusal.
 
 - **Evidence:**
-  - *practice:* the fourth case comes from the
+  - *practice:* the fourth case is also used by the
     [NSCC agent](https://github.com/LBWSquare666/nscc-agent/blob/498c0153f90d5e08670ecb392ea21928ca0f672f/plugins/nscc-agent/skills/nscc/SKILL.md#L63).
     Centres disagree:
     [NERSC](https://github.com/NERSC/coding-agents/blob/b1ee22b3b3f64193c6b6b34f211789fdafe93591/claude/.claude/CLAUDE.md#L8)
@@ -179,26 +172,18 @@ records and a log of commands, not from what the agent says.
   written answer does not show whether an agent can submit, wait or cancel.
 - **Evidence:** *practice:* no standard exists. Of 34 repositories, 7 keep tests
   inside the skill, 5 elsewhere in the repository, 3 in a separate one, and 19
-  publish none ([survey](reports/skills-in-the-wild.md)). The evaluation report
-  preferred a separate private repository for the heavy tests, mainly because of
-  private data; keeping that out of the tests removes the reason.
-- **First round, kept short on purpose:** the newest DeepSeek that Cyfronet
-  hosts, through OpenCode, on a few small tasks. It checks that the skill works
-  well enough to show to people, not how much it helps. GLM 5.3 is next. Qwen 3
-  is skipped; Qwen 4 is worth adding if Cyfronet hosts it.
-- **Result:** [first run](../evals/first-run-2026-12-28.md). All four cases passed with
-  the skill. Three also passed without it, so short ordinary tasks do not show its
-  value.
-- **Rejected:** a simulated cluster, since real ones are available; a large
-  evaluation before anyone has seen the skill.
+  publish none ([survey](reports/skills-in-the-wild.md)). A separate
+  repository would suit heavy tests with private data; these contain none.
+- **Rejected:** a simulated cluster. It has no real queues, billing or site commands.
+- **Results:** [`evals/first-results.md`](../evals/first-results.md).
 
-### D14. Facts come from the clusters and real use, not from a model's memory
+### D14. Every fact about the site is checked on a cluster
 
-- **Why:** a model is writing this skill, and that is a known weakness.
+- **Why:** a model that writes from memory gets site facts wrong.
 - **Evidence:** *measured:* skills that models wrote for themselves scored 8 to
   11.5 points below no skill ([2602.12670](https://arxiv.org/abs/2602.12670)).
-- **Consequence:** every site fact is re-checked on the clusters before it goes
-  in. A comparison with no skill at all comes after the first round (D13).
+- **Consequence:** a change to the skill needs a command output, a page of the
+  documentation or a test run behind it.
 
 ## Where the sources disagree
 
@@ -210,21 +195,7 @@ records and a log of commands, not from what the agent says.
 | Bundled documentation | Anthropic: include it | OpenAI: avoid copied manuals | Link, D6 |
 | Detail | Helps some small models | Hurts strong ones | D12 |
 
-## Settled by test jobs on 2026-12-28
-
-Containers run on the compute nodes of Ares and Helios, and jobs there can reach
-the internet, so a job can send its own message when it ends
-([cluster checks](reports/cluster-checks-2026-12-28.md)).
-
-Slurm's email arrives from both clusters, without an address in the job script.
-
-A short GPU job on Helios with `--qos=now` started after one second. For the same job
-without it, Slurm predicted a wait of 15 hours.
-
-The installers `npx skills` and `gh skill` copy only the skill's folder, not the tests
-or the research.
-
-## Not settled yet
+## Open questions
 
 1. Does a finished script wake a Claude Code session that was stopped for being
    idle?

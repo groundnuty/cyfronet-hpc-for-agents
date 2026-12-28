@@ -7,8 +7,8 @@ You give the agent a task. If it needs HPC, the agent submits the jobs, waits fo
 without wasting your tokens, repairs failures, brings the results back and tells you
 what it used.
 
-**Status: first version, December 2026.** It works in a first small test. It has not
-been used for weeks of real work yet. Comments and corrections are welcome.
+**Status:** first version. It passes [four short tests](evals/first-results.md); long runs and GPU
+work are not tested yet. Corrections are welcome.
 
 ## Getting started
 
@@ -45,7 +45,7 @@ The agent should notice by itself that it needs the skill. If it does not, name 
 skill run-jobs-on-cyfronet-hpc" in any tool. A [one-line reminder](docs/setup.md#3-add-a-reminder)
 in your tool's instructions helps, above all with smaller models.
 
-## What it does differently
+## How it behaves
 
 - **It lets the agent work.** The agent does not ask before each job. It stops only when
   it would touch something that is not its own, needs a password or the PLGrid Portal,
@@ -62,8 +62,8 @@ in your tool's instructions helps, above all with smaller models.
 |---|---|
 | [`skills/run-jobs-on-cyfronet-hpc/`](skills/run-jobs-on-cyfronet-hpc/SKILL.md) | The skill: main file, three reference pages, three scripts |
 | [`docs/setup.md`](docs/setup.md) | Installation and permissions, for Claude Code, Codex, OpenCode and Antigravity |
-| [`evals/`](evals/README.md) | Tests on the real clusters, with your own account; [first results](evals/first-run-2026-12-28.md) |
-| [`research/`](research/README.md) | Why it is built this way: every decision with its evidence, the reports and the papers |
+| [`evals/`](evals/README.md) | Tests on the real clusters, with your own account; [first results](evals/first-results.md) |
+| [`research/`](research/README.md) | Design decisions with their evidence, reports and papers |
 
 ## The scripts on their own
 
