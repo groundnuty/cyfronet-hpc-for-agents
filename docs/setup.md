@@ -22,14 +22,18 @@ Host athena ares helios
 ## 2. Install the skill
 
 ```bash
+npx skills add groundnuty/cyfronet-hpc-for-agents -g -a claude-code -a codex -a opencode -a antigravity
+```
+
+Leave out the tools you do not use. This puts one copy into `~/.agents/skills`, which Codex and
+OpenCode read, and links it for the others. Without Node.js:
+
+```bash
 git clone https://github.com/groundnuty/cyfronet-hpc-for-agents.git
 mkdir -p ~/.agents/skills ~/.claude/skills
 cp -r cyfronet-hpc-for-agents/skills/run-jobs-on-cyfronet-hpc ~/.agents/skills/
 ln -s ~/.agents/skills/run-jobs-on-cyfronet-hpc ~/.claude/skills/run-jobs-on-cyfronet-hpc
 ```
-
-Codex, OpenCode, Antigravity and most other tools read `~/.agents/skills`. Claude
-Code reads only `~/.claude/skills`, hence the link.
 
 ## 3. Add a reminder
 
@@ -70,5 +74,5 @@ approve each job, do not add the rule, so that every `ssh` asks. A rule that loo
 
 ## 5. Keep it current
 
-Pull the repository and copy the folder again. The agent copies the scripts to the
+`npx skills update -g`, or pull the repository and copy the folder again. The agent copies the scripts to the
 clusters by itself.

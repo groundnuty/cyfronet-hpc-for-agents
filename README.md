@@ -10,6 +10,41 @@ what it used.
 **Status: first version, December 2026.** It works in a first small test. It has not
 been used for weeks of real work yet. Comments and corrections are welcome.
 
+## Getting started
+
+**1. Install the skill.** One command for the tool you use (needs [Node.js](https://nodejs.org)):
+
+| Tool | Install |
+|---|---|
+| Claude Code | `npx skills add groundnuty/cyfronet-hpc-for-agents -g -a claude-code` |
+| Codex | `npx skills add groundnuty/cyfronet-hpc-for-agents -g -a codex` |
+| OpenCode | `npx skills add groundnuty/cyfronet-hpc-for-agents -g -a opencode` |
+| Antigravity | `npx skills add groundnuty/cyfronet-hpc-for-agents -g -a antigravity` |
+| Several, or another tool | `npx skills add groundnuty/cyfronet-hpc-for-agents -g`, then choose |
+
+With the GitHub CLI instead:
+`gh skill install groundnuty/cyfronet-hpc-for-agents run-jobs-on-cyfronet-hpc --scope user --agent claude-code`.
+By hand: copy [`skills/run-jobs-on-cyfronet-hpc`](skills/run-jobs-on-cyfronet-hpc) into the
+skills folder of your tool. Update later with `npx skills update -g`.
+
+**2. Check your access.** You need a PLGrid account with an active grant. `ssh ares true` has to
+work without asking for a password; [`docs/setup.md`](docs/setup.md) shows the SSH settings.
+
+**3. Let the agent use SSH.** OpenCode can do it right away. Codex and Antigravity ask first, and
+so may Claude Code: [what to allow, and what that means](docs/setup.md#4-decide-what-the-agent-may-do-over-ssh).
+The agent works under your login, so please read this part.
+
+**4. Give it a task,** in your own words:
+
+> Run `analysis.py` on Ares for the three files in `data/` and collect the results here.
+
+> Train the model in this folder on one A100. I can spend 40 GPU-hours, and I need it by Friday noon.
+
+The agent should notice by itself that it needs the skill. If it does not, name it: type
+`/run-jobs-on-cyfronet-hpc` in Claude Code, `$run-jobs-on-cyfronet-hpc` in Codex, or write "use the
+skill run-jobs-on-cyfronet-hpc" in any tool. A [one-line reminder](docs/setup.md#3-add-a-reminder)
+in your tool's instructions helps, above all with smaller models.
+
 ## What it does differently
 
 - **It lets the agent work.** The agent does not ask before each job. It stops only when
@@ -20,16 +55,6 @@ been used for weeks of real work yet. Comments and corrections are welcome.
 - **It does not repeat the [Cyfronet documentation](https://docs.hpc.cyfronet.pl).** It
   links to it and adds only what an agent would otherwise get wrong.
 - **It is short:** a main file of about 1,500 words and three pages for special cases.
-
-## Start
-
-You need a PLGrid account with an active grant, and SSH access that works without a
-password. Then follow [`docs/setup.md`](docs/setup.md): install the skill, add one line
-of reminder, and decide what the agent may do over SSH. **Read the part about SSH
-permissions:** the agent works under your login.
-
-Try it with something small, for example: *"Run `analysis.py` on Ares for the three
-files in `data/` and collect the results here."*
 
 ## What is here
 
@@ -57,4 +82,4 @@ Changes to the skill should come with a reason that can be checked: output from 
 cluster, a page of the documentation, or a run in `evals/`. Please keep it short: if an
 agent gets something right without being told, it does not belong here.
 
-Not an official Cyfronet product. [MIT licence](LICENSE).
+[MIT licence](LICENSE).

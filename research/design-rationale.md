@@ -11,12 +11,9 @@ reasoning, with no direct source.
 
 ## Starting point
 
-The skill is written from scratch. The idea came from an earlier, unpublished
-skill made at ACK Cyfronet AGH, which helps one person work through one job at a
-time and asks before every submission. An agent that has to do its own HPC work
-needs something else: freedom to run its own jobs, a way to wait for hours, and
-only the facts it cannot find by itself. No text or code from the earlier skill
-is used here.
+An agent that has to do its own HPC work needs freedom to run its own jobs, a way to
+wait for hours, and only the facts it cannot find by itself. The skill is written from
+scratch for that.
 
 ## Decisions
 
@@ -221,10 +218,14 @@ the internet, so a job can send its own message when it ends
 
 Slurm's email arrives from both clusters, without an address in the job script.
 
+A short GPU job on Helios with `--qos=now` started after one second. For the same job
+without it, Slurm predicted a wait of 15 hours.
+
+The installers `npx skills` and `gh skill` copy only the skill's folder, not the tests
+or the research.
+
 ## Not settled yet
 
 1. Does a finished script wake a Claude Code session that was stopped for being
    idle?
 2. How is a limit on hours enforced outside the skill (D3)?
-3. What do the common skill installers copy? This was read from their source and
-   not tried.

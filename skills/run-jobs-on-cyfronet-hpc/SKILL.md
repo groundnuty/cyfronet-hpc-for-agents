@@ -80,7 +80,7 @@ billed hours of finished jobs. Never run `hpc-scratch` on Ares: any argument, ev
 | More memory than a normal node has | Ares or Helios, `plgrid-bigmem` | `-cpu-bigmem` |
 | GPU on x86 (A100) | Athena, `plgrid-gpu-a100` | `-gpu-a100` |
 | GPU on ARM (GH200) | Helios, `plgrid-gpu-gh200` | `-gpu-gh200` |
-| Short tests, one job at a time | `plgrid-now` on any of them. It has no GPUs on Helios: `facts.sh limits` shows what your accounts may use there | as above |
+| Short tests, one job at a time | `plgrid-now` on any of them. It has no GPUs on Helios: use `plgrid-gpu-gh200` with `--qos=now` there | as above |
 
 `facts.sh partitions` lists the others. Pass the account to `-A` exactly as
 `facts.sh grants` prints it. Each grant is meant for its own research: use the one
